@@ -333,7 +333,7 @@ $("backEmail").addEventListener("click", showAccessOptions);
 async function showAuthenticatedUser(user) {
  currentUser = user;
  isAdmin = false;
-
+  console.log("UID ACTUAL:", user.uid);
  $("loginScreen").classList.add("hidden");
  $("appScreen").classList.remove("hidden");
  $("userEmail").textContent = user.email || "Usuario de Telegram";
