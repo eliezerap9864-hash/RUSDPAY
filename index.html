@@ -5,885 +5,446 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RUSDPAY WALLET</title>
-
 <style>
 :root {
-  --bg:#071426;
-  --panel:#10233d;
-  --panel2:#142c4b;
-  --blue:#1677ff;
-  --cyan:#36b9ff;
-  --white:#f4f8ff;
-  --muted:#91a7c3;
-  --border:#244363;
+  --bg:#071426; --panel:#10233d; --panel2:#142c4b;
+  --blue:#1677ff; --cyan:#36b9ff; --white:#f4f8ff;
+  --muted:#91a7c3; --border:#244363;
 }
 *{box-sizing:border-box}
-body {
-  margin:0;
-  background:var(--bg);
-  color:var(--white);
-  font-family:Arial,sans-serif;
-}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
 button,input,select{font:inherit}
-button {
-  border:0;
-  border-radius:12px;
-  padding:13px 17px;
-  cursor:pointer;
-  font-weight:bold;
-}
-.primary {
-  background:linear-gradient(110deg,#1268ed,#20a8ff);
-  color:white;
-}
-.secondary {
-  background:#193858;
-  color:white;
-  border:1px solid var(--border);
-}
-input,select {
-  width:100%;
-  padding:14px;
-  margin:7px 0 15px;
-  border:1px solid var(--border);
-  border-radius:11px;
-  background:#091a30;
-  color:white;
-}
+button{border:0;border-radius:12px;padding:13px 17px;cursor:pointer;font-weight:bold}
+.primary{background:linear-gradient(110deg,#1268ed,#20a8ff);color:white}
+.secondary{background:#193858;color:white;border:1px solid var(--border)}
+input,select{width:100%;padding:14px;margin:7px 0 15px;border:1px solid var(--border);border-radius:11px;background:#091a30;color:white}
 label{color:#b6c8df;font-size:13px}
 h1,h2,h3{margin-top:0}
 small,.muted{color:var(--muted)}
 .hidden{display:none!important}
 .container{max-width:950px;margin:auto;padding:18px}
-.logo {
-  font-size:25px;
-  font-weight:900;
-  letter-spacing:1px;
-}
+.logo{font-size:25px;font-weight:900;letter-spacing:1px}
 .logo span{color:#35aaff}
-.card {
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:17px;
-  padding:20px;
-  margin:14px 0;
-}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:17px;padding:20px;margin:14px 0}
 .center{text-align:center}
-.login-wrap {
-  max-width:440px;
-  margin:35px auto;
-}
-.balance {
-  background:linear-gradient(125deg,#0755c9,#138ef5);
-  border-radius:20px;
-  padding:25px;
-  margin:20px 0;
-}
-.balance strong {
-  font-size:34px;
-  display:block;
-  margin:12px 0;
-}
-.grid {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:12px;
-}
-.action {
-  background:var(--panel2);
-  border:1px solid var(--border);
-  color:white;
-  min-height:85px;
-}
+.login-wrap{max-width:440px;margin:35px auto}
+.balance{background:linear-gradient(125deg,#0755c9,#138ef5);border-radius:20px;padding:25px;margin:20px 0}
+.balance strong{font-size:34px;display:block;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.action{background:var(--panel2);border:1px solid var(--border);color:white;min-height:85px}
 .action span{display:block;font-size:24px;margin-bottom:8px}
-.topbar {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  flex-wrap:wrap;
-  padding:15px 0;
-}
-.nav {
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  margin:15px 0;
-}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:15px 0}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0}
 .nav button{flex:1;min-width:100px}
 .section{display:none}
 .section.active{display:block}
-.notice {
-  border:1px solid #28547c;
-  background:#102a47;
-  border-radius:12px;
-  padding:12px;
-  color:#bcd8f7;
-  font-size:13px;
-  line-height:1.5;
-}
-.row {
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-  align-items:center;
-  flex-wrap:wrap;
-}
+.notice{border:1px solid #28547c;background:#102a47;border-radius:12px;padding:12px;color:#bcd8f7;font-size:13px;line-height:1.5}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
 hr{border:0;border-top:1px solid var(--border);margin:18px 0}
 button:disabled{opacity:.5;cursor:not-allowed}
 footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
-
-/* ACCESO */
-.access-option {
-  width:100%;
-  display:flex;
-  align-items:center;
-  gap:14px;
-  text-align:left;
-  padding:14px;
-  margin:12px 0;
-  background:#10243d;
-  border:1px solid #244363;
-  border-radius:17px;
-  color:white;
-  transition:background .2s,border .2s;
-}
-.access-option:hover {
-  background:#163454;
-  border-color:#36b9ff;
-}
-.access-icon {
-  width:54px;
-  height:54px;
-  min-width:54px;
-  border-radius:50%;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  background:#2863a0;
-  color:white;
-}
-.access-icon svg {
-  width:26px;
-  height:26px;
-  fill:none;
-  stroke:currentColor;
-  stroke-width:2;
-  stroke-linecap:round;
-  stroke-linejoin:round;
-}
-.access-icon.telegram {
-  background:#1689d5;
-}
-.access-icon.telegram svg {
-  fill:white;
-  stroke:none;
-}
-.access-info {flex:1}
-.access-info strong {
-  display:block;
-  margin-bottom:5px;
-}
-.access-info small {
-  display:block;
-  font-size:12px;
-}
-.access-arrow {
-  color:#69b9ff;
-  font-size:23px;
-}
-.form-title {margin:8px 0 18px}
-@media(min-width:650px){
- .grid{grid-template-columns:repeat(4,1fr)}
- .container{padding:25px}
-}
+.access-option{width:100%;display:flex;align-items:center;gap:14px;text-align:left;padding:14px;margin:12px 0;background:#10243d;border:1px solid #244363;border-radius:17px;color:white}
+.access-option:hover{background:#163454;border-color:#36b9ff}
+.access-icon{width:54px;height:54px;min-width:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#2863a0;color:white}
+.access-icon svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.access-icon.telegram{background:#1689d5}
+.access-icon.telegram svg{fill:white;stroke:none}
+.access-info{flex:1}
+.access-info strong{display:block;margin-bottom:5px}
+.access-info small{display:block;font-size:12px}
+.access-arrow{color:#69b9ff;font-size:23px}
+.form-title{margin:8px 0 18px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}.container{padding:25px}}
 </style>
 </head>
-
 <body>
 <div class="container">
-
 <header class="topbar">
   <div class="logo">RUSD<span>PAY</span></div>
   <small>WALLET DIGITAL</small>
 </header>
 
-<!-- PANTALLA DE ACCESO -->
 <div id="loginScreen" class="login-wrap">
   <div class="card center">
-
     <div class="logo">RUSD<span>PAY</span></div>
     <h2 style="margin-top:22px">Bienvenido a tu wallet</h2>
     <p class="muted">Elige cómo quieres acceder</p>
-
     <div id="accessOptions">
-
       <button class="access-option" id="emailAccessBtn">
         <span class="access-icon">
-          <svg viewBox="0 0 24 24">
-            <rect x="3" y="5" width="18" height="14" rx="2"/>
-            <path d="m3 7 9 6 9-6"/>
-          </svg>
+          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
         </span>
-        <span class="access-info">
-          <strong>Correo electrónico</strong>
-          <small>Accede con correo y contraseña</small>
-        </span>
+        <span class="access-info"><strong>Correo electrónico</strong><small>Accede con correo y contraseña</small></span>
         <span class="access-arrow">›</span>
       </button>
-
       <button class="access-option" id="telegramAccessBtn">
         <span class="access-icon telegram">
-          <svg viewBox="0 0 24 24">
-            <path d="M21.5 3.5 18.3 20c-.2 1.1-.9 1.3-1.8.8l-5-3.7-2.4 2.3c-.3.3-.6.6-1.2.6l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.3L5.5 13.4.6 11.9c-1.1-.3-1.1-1 .2-1.5L20 3c.9-.3 1.7.2 1.5.5Z"/>
-          </svg>
+          <svg viewBox="0 0 24 24"><path d="M21.5 3.5 18.3 20c-.2 1.1-.9 1.3-1.8.8l-5-3.7-2.4 2.3c-.3.3-.6.6-1.2.6l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.3L5.5 13.4.6 11.9c-1.1-.3-1.1-1 .2-1.5L20 3c.9-.3 1.7.2 1.5.5Z"/></svg>
         </span>
-        <span class="access-info">
-          <strong>Telegram</strong>
-          <small>Conecta con @rusdpaybot</small>
-        </span>
+        <span class="access-info"><strong>Telegram</strong><small>Accede con tu cuenta de Telegram</small></span>
         <span class="access-arrow">›</span>
       </button>
-
     </div>
-
-    <!-- ACCESO POR CORREO -->
     <div id="emailPanel" class="hidden">
-      <button class="back-button secondary" id="backEmail">← Volver</button>
+      <button class="secondary" id="backEmail">← Volver</button>
       <h3 class="form-title">Acceso con correo</h3>
-
       <form id="loginForm">
         <label>Correo electrónico</label>
-        <input id="email" type="email"
-          placeholder="Tu correo" autocomplete="email" required>
-
+        <input id="email" type="email" placeholder="Tu correo" autocomplete="email" required>
         <label>Contraseña</label>
-        <input id="password" type="password"
-          placeholder="Tu contraseña" autocomplete="current-password" required>
-
-        <button class="primary" style="width:100%" type="submit">
-          Iniciar sesión
-        </button>
+        <input id="password" type="password" placeholder="Tu contraseña" autocomplete="current-password" required>
+        <button class="primary" style="width:100%" type="submit">Iniciar sesión</button>
       </form>
-
       <hr>
-
-      <button class="secondary" style="width:100%" id="registerBtn">
-        Crear una cuenta
-      </button>
+      <button class="secondary" style="width:100%" id="registerBtn">Crear una cuenta</button>
     </div>
-
     <p id="loginMessage" class="muted"></p>
   </div>
-
-  <div class="notice">
-    El acceso por correo requiere verificación mediante un enlace enviado a tu bandeja de entrada.
-    También puedes abrir nuestro bot de Telegram.
-  </div>
+  <div class="notice">El acceso por correo requiere verificación mediante un enlace enviado a tu bandeja de entrada. También puedes acceder con Telegram.</div>
 </div>
 
-<!-- APLICACIÓN -->
 <div id="appScreen" class="hidden">
-
   <div class="topbar">
-    <div>
-      <strong>Hola, bienvenido</strong>
-      <div id="userEmail" class="muted"></div>
-    </div>
+    <div><strong>Hola, bienvenido</strong><div id="userEmail" class="muted"></div></div>
     <button class="secondary" id="logoutBtn">Salir</button>
   </div>
-
   <div class="balance">
     <small style="color:#d9ecff">SALDO DISPONIBLE</small>
     <strong>0.00 RUSD</strong>
     <small style="color:#d9ecff">Saldo de demostración</small>
   </div>
-
   <div class="nav">
     <button class="primary" onclick="showSection('home')">Inicio</button>
     <button class="secondary" onclick="showSection('exchange')">Cambiar</button>
     <button class="secondary" onclick="showSection('p2p')">P2P</button>
     <button class="secondary" onclick="showSection('history')">Historial</button>
-    <button id="adminNav" class="secondary hidden"
-      onclick="showSection('admin')">Administración</button>
+    <button id="adminNav" class="secondary hidden" onclick="showSection('admin')">Administración</button>
   </div>
 
   <section id="home" class="section active">
     <h2>Mi billetera</h2>
-
     <div class="grid">
-      <button class="action" onclick="demo()">
-        <span>↗</span>Enviar
-      </button>
-      <button class="action" onclick="demo()">
-        <span>↙</span>Recibir
-      </button>
-      <button class="action" onclick="showSection('exchange')">
-        <span>⇄</span>Cambiar
-      </button>
-      <button class="action" onclick="showSection('p2p')">
-        <span>◎</span>Mercado P2P
-      </button>
+      <button class="action" onclick="demo()"><span>↗</span>Enviar</button>
+      <button class="action" onclick="demo()"><span>↙</span>Recibir</button>
+      <button class="action" onclick="showSection('exchange')"><span>⇄</span>Cambiar</button>
+      <button class="action" onclick="showSection('p2p')"><span>◎</span>Mercado P2P</button>
     </div>
-
     <div class="card">
       <h3>Monedas disponibles</h3>
       <p>RUB · USD · USDT · CUP · BRL</p>
-      <p class="muted">
-        Todas las operaciones se expresan en RUSD como saldo interno.
-      </p>
+      <p class="muted">Todas las operaciones se expresan en RUSD como saldo interno.</p>
     </div>
-
-    <div class="notice">
-      Esta versión es demostrativa. No envía ni recibe dinero real.
-    </div>
+    <div class="notice">Esta versión es demostrativa. No envía ni recibe dinero real.</div>
   </section>
 
   <section id="exchange" class="section">
     <h2>Cambiar monedas</h2>
-
     <div class="card">
       <label>Quiero cambiar desde</label>
-      <select id="fromCurrency">
-        <option>USD</option>
-        <option>RUB</option>
-        <option>USDT</option>
-        <option>CUP</option>
-        <option>BRL</option>
-        <option>RUSD</option>
-      </select>
-
+      <select id="fromCurrency"><option>USD</option><option>RUB</option><option>USDT</option><option>CUP</option><option>BRL</option><option>RUSD</option></select>
       <label>Quiero cambiar hacia</label>
-      <select id="toCurrency">
-        <option>RUSD</option>
-        <option>USD</option>
-        <option>RUB</option>
-        <option>USDT</option>
-        <option>CUP</option>
-        <option>BRL</option>
-      </select>
-
+      <select id="toCurrency"><option>RUSD</option><option>USD</option><option>RUB</option><option>USDT</option><option>CUP</option><option>BRL</option></select>
       <label>Cantidad</label>
-      <input id="amount" type="number" min="0"
-        placeholder="Introduce cantidad">
-
-      <button class="primary" style="width:100%" onclick="calculate()">
-        Calcular cambio
-      </button>
-
+      <input id="amount" type="number" min="0" placeholder="Introduce cantidad">
+      <button class="primary" style="width:100%" onclick="calculate()">Calcular cambio</button>
       <h3 id="calculationResult"></h3>
     </div>
-
-    <div class="notice">
-      La cotización debe ser configurada por el administrador.
-      El cálculo mostrado es orientativo y no ejecuta una operación.
-    </div>
+    <div class="notice">La cotización debe ser configurada por el administrador. El cálculo mostrado es orientativo y no ejecuta una operación.</div>
   </section>
 
   <section id="p2p" class="section">
     <h2>Mercado P2P</h2>
-
     <div class="card">
       <h3>Compra y venta entre usuarios</h3>
       <p>Publica ofertas y encuentra usuarios para intercambiar.</p>
-
-      <button class="primary" style="width:100%" onclick="demo()">
-        Crear oferta
-      </button>
-
+      <button class="primary" style="width:100%" onclick="demo()">Crear oferta</button>
       <hr>
-
-      <p class="muted">
-        El sistema P2P y su depósito en garantía todavía no están conectados.
-      </p>
+      <p class="muted">El sistema P2P y su depósito en garantía todavía no están conectados.</p>
     </div>
-
-    <div class="notice">
-      En una versión operativa, el RUSD del vendedor debe quedar bloqueado
-      en un backend seguro y liberarse únicamente tras confirmar la recepción
-      real del pago. Las capturas no bastan como prueba.
-    </div>
+    <div class="notice">En una versión operativa, el RUSD del vendedor debe quedar bloqueado en un backend seguro y liberarse únicamente tras confirmar la recepción real del pago. Las capturas no bastan como prueba.</div>
   </section>
 
   <section id="history" class="section">
     <h2>Historial</h2>
-    <div class="card">
-      <p class="muted">Todavía no hay operaciones registradas.</p>
-    </div>
+    <div class="card"><p class="muted">Todavía no hay operaciones registradas.</p></div>
   </section>
 
   <section id="admin" class="section">
     <h2>Panel de administración</h2>
-
-    <div class="notice">
-      Configuración de tasas y comisiones de la plataforma.
-    </div>
-
+    <div class="notice">Configuración de tasas y comisiones de la plataforma.</div>
     <div class="card">
       <h3>Tasas de cambio</h3>
-
-      <label>USD → RUSD</label>
-      <input id="rateUSD" type="number" step="any">
-
-      <label>RUB → RUSD</label>
-      <input id="rateRUB" type="number" step="any">
-
-      <label>USDT → RUSD</label>
-      <input id="rateUSDT" type="number" step="any">
-
-      <label>CUP → RUSD</label>
-      <input id="rateCUP" type="number" step="any">
-
-      <label>BRL → RUSD</label>
-      <input id="rateBRL" type="number" step="any">
-
-      <button class="primary" style="width:100%" id="saveRates">
-        Guardar tasas
-      </button>
+      <label>USD → RUSD</label><input id="rateUSD" type="number" step="any">
+      <label>RUB → RUSD</label><input id="rateRUB" type="number" step="any">
+      <label>USDT → RUSD</label><input id="rateUSDT" type="number" step="any">
+      <label>CUP → RUSD</label><input id="rateCUP" type="number" step="any">
+      <label>BRL → RUSD</label><input id="rateBRL" type="number" step="any">
+      <button class="primary" style="width:100%" id="saveRates">Guardar tasas</button>
     </div>
-
     <div class="card">
       <h3>Comisión</h3>
-
-      <label>Comisión porcentual (%)</label>
-      <input id="commission" type="number" step="any">
-
-      <button class="primary" style="width:100%" id="saveCommission">
-        Guardar comisión
-      </button>
+      <label>Comisión porcentual (%)</label><input id="commission" type="number" step="any">
+      <button class="primary" style="width:100%" id="saveCommission">Guardar comisión</button>
     </div>
-
     <div class="card">
       <h3>Límites P2P</h3>
-
-      <label>Mínimo</label>
-      <input id="p2pMin" type="number">
-
-      <label>Máximo</label>
-      <input id="p2pMax" type="number">
-
-      <button class="primary" style="width:100%" id="saveLimits">
-        Guardar límites
-      </button>
+      <label>Mínimo</label><input id="p2pMin" type="number">
+      <label>Máximo</label><input id="p2pMax" type="number">
+      <button class="primary" style="width:100%" id="saveLimits">Guardar límites</button>
     </div>
-
     <p id="adminMessage" class="muted"></p>
   </section>
-
 </div>
 
-<footer>
-  RUSDPAY WALLET · Plataforma digital
-  <br>Versión de demostración
-</footer>
-
+<footer>RUSDPAY WALLET · Plataforma digital<br>Versión de demostración</footer>
 </div>
 
 <script type="module">
-
-import { initializeApp } from
-"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {
- getAuth,
- signInWithEmailAndPassword,
- createUserWithEmailAndPassword,
- sendEmailVerification,
- onAuthStateChanged,
- signOut
+ getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword,
+ sendEmailVerification, onAuthStateChanged, signOut, signInWithCustomToken
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-
-import {
- getFirestore,
- doc,
- getDoc,
- setDoc
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import {getFirestore, doc, getDoc, setDoc} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const firebaseConfig = {
- apiKey: "AIzaSyD_XLGqJHsHCWX-jJsWGplDkbLu6GGD3KU",
- authDomain: "rusdpay.firebaseapp.com",
- projectId: "rusdpay",
- storageBucket: "rusdpay.firebasestorage.app",
- messagingSenderId: "519480317804",
- appId: "1:519480317804:web:55872c0371e022991ac549"
+ apiKey:"AIzaSyD_XLGqJHsHCWX-jJsWGplDkbLu6GGD3KU",
+ authDomain:"rusdpay.firebaseapp.com",
+ projectId:"rusdpay",
+ storageBucket:"rusdpay.firebasestorage.app",
+ messagingSenderId:"519480317804",
+ appId:"1:519480317804:web:55872c0371e022991ac549"
 };
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
-
 const $ = id => document.getElementById(id);
 
 let isAdmin = false;
 let currentUser = null;
 let authFlowBusy = false;
 
-function message(text) {
- $("loginMessage").textContent = text;
-}
+function message(text){$("loginMessage").textContent=text;}
 
-function showLogin(text = "") {
+function showLogin(text=""){
  $("loginScreen").classList.remove("hidden");
  $("appScreen").classList.add("hidden");
  $("adminNav").classList.add("hidden");
  message(text);
 }
 
-function showAccessOptions() {
+function showAccessOptions(){
  $("accessOptions").classList.remove("hidden");
  $("emailPanel").classList.add("hidden");
  message("");
 }
 
-$("emailAccessBtn").addEventListener("click", () => {
+$("emailAccessBtn").addEventListener("click",()=>{
  $("accessOptions").classList.add("hidden");
  $("emailPanel").classList.remove("hidden");
  message("");
 });
+$("backEmail").addEventListener("click",showAccessOptions);
 
-$("backEmail").addEventListener("click", showAccessOptions);
-
-// TELEGRAM: ABRE EL BOT.
-// LA AUTENTICACIÓN REAL REQUIERE VALIDACIÓN EN SERVIDOR.
-$("telegramAccessBtn").addEventListener("click", () => {
- window.open(
-  "https://t.me/rusdpaybot?start=login",
-  "_blank",
-  "noopener,noreferrer"
- );
-
- message(
-  "Abre @rusdpaybot en Telegram. La validación de identidad se conectará mediante un servidor seguro."
- );
+// INICIO DE SESIÓN REAL CON TELEGRAM
+$("telegramAccessBtn").addEventListener("click",()=>{
+ message("Conectando con Telegram...");
+ window.location.assign("https://rusdpay-auth.eliezerap1998.workers.dev/login");
 });
 
-// MOSTRAR APLICACIÓN Y COMPROBAR ADMINISTRADOR
-async function showAuthenticatedUser(user) {
-
- currentUser = user;
- isAdmin = false;
-
+async function showAuthenticatedUser(user){
+ currentUser=user;
+ isAdmin=false;
  $("loginScreen").classList.add("hidden");
  $("appScreen").classList.remove("hidden");
-
- $("userEmail").textContent = user.email || "Usuario";
-
+ $("userEmail").textContent=user.email || "Usuario de Telegram";
  showSection("home");
-
- try {
-
-  const adminSnap = await getDoc(
-   doc(db,"admins",user.uid)
-  );
-
-  isAdmin = adminSnap.exists() &&
-            adminSnap.data().role === "admin";
-
-  if (isAdmin) {
+ try{
+  const adminSnap=await getDoc(doc(db,"admins",user.uid));
+  isAdmin=adminSnap.exists() && adminSnap.data().role==="admin";
+  if(isAdmin){
    $("adminNav").classList.remove("hidden");
    await loadSettings();
-  } else {
+  }else{
    $("adminNav").classList.add("hidden");
   }
-
- } catch(error) {
-
+ }catch(error){
   console.error(error);
   $("adminNav").classList.add("hidden");
  }
 }
 
-// INICIAR SESIÓN POR CORREO
-$("loginForm").addEventListener("submit", async e => {
+// RECIBIR EL TOKEN QUE DEVUELVE CLOUDFLARE
+async function processTelegramLogin(){
+ const params=new URLSearchParams(window.location.hash.slice(1));
+ const token=params.get("telegram_custom_token");
+ if(!token)return;
 
+ // Quitar el token de la dirección del navegador inmediatamente
+ history.replaceState(null,"",window.location.pathname+window.location.search);
+ authFlowBusy=true;
+ showLogin("Verificando tu cuenta de Telegram...");
+ try{
+  const result=await signInWithCustomToken(auth,token);
+  await showAuthenticatedUser(result.user);
+ }catch(error){
+  console.error("Error de acceso Telegram:",error);
+  showLogin("No se pudo validar tu acceso con Telegram. Inténtalo otra vez.");
+ }finally{
+  authFlowBusy=false;
+ }
+}
+
+$("loginForm").addEventListener("submit",async e=>{
  e.preventDefault();
-
- if (authFlowBusy) return;
-
- authFlowBusy = true;
+ if(authFlowBusy)return;
+ authFlowBusy=true;
  message("Comprobando tu cuenta...");
-
- try {
-
-  const result = await signInWithEmailAndPassword(
-   auth,
-   $("email").value.trim(),
-   $("password").value
-  );
-
-  if (!result.user.emailVerified) {
-
-   try {
-
+ try{
+  const result=await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
+  if(!result.user.emailVerified){
+   try{
     await sendEmailVerification(result.user);
     await signOut(auth);
-
-    message(
-     "Tu correo todavía no está verificado. Te hemos enviado un enlace. Revisa tu bandeja de entrada y la carpeta de spam."
-    );
-
-   } catch(error) {
-
+    message("Tu correo todavía no está verificado. Revisa tu bandeja de entrada y la carpeta de spam.");
+   }catch(error){
     console.error(error);
     await signOut(auth);
-
     message("No pudimos enviar el correo de verificación. Inténtalo nuevamente.");
    }
-
    return;
   }
-
   await showAuthenticatedUser(result.user);
-
- } catch(error) {
-
+ }catch(error){
   console.error(error);
   message("No se pudo iniciar sesión. Revisa tu correo y contraseña.");
-
- } finally {
-
-  authFlowBusy = false;
+ }finally{
+  authFlowBusy=false;
  }
 });
 
-// REGISTRO CON CORREO
-$("registerBtn").addEventListener("click", async () => {
-
- const email = $("email").value.trim();
- const password = $("password").value;
-
- if (!email || password.length < 6) {
+$("registerBtn").addEventListener("click",async()=>{
+ const email=$("email").value.trim();
+ const password=$("password").value;
+ if(!email||password.length<6){
   message("Introduce un correo y una contraseña de al menos 6 caracteres.");
   return;
  }
-
- if (authFlowBusy) return;
-
- authFlowBusy = true;
+ if(authFlowBusy)return;
+ authFlowBusy=true;
  message("Creando tu cuenta...");
-
- try {
-
-  const result = await createUserWithEmailAndPassword(
-   auth,
-   email,
-   password
-  );
-
+ try{
+  const result=await createUserWithEmailAndPassword(auth,email,password);
   await sendEmailVerification(result.user);
   await signOut(auth);
-
-  message(
-   "¡Cuenta creada correctamente! Te enviamos un correo. Abre el enlace de verificación antes de iniciar sesión."
-  );
-
- } catch(error) {
-
+  message("¡Cuenta creada correctamente! Te enviamos un correo. Abre el enlace de verificación antes de iniciar sesión.");
+ }catch(error){
   console.error(error);
-
-  message(
-   "No se pudo completar el registro. Comprueba el correo o intenta iniciar sesión si ya tienes cuenta."
-  );
-
- } finally {
-
-  authFlowBusy = false;
+  message("No se pudo completar el registro. Comprueba el correo o intenta iniciar sesión si ya tienes cuenta.");
+ }finally{
+  authFlowBusy=false;
  }
 });
 
-// CERRAR SESIÓN
-$("logoutBtn").addEventListener("click", async () => {
-
+$("logoutBtn").addEventListener("click",async()=>{
  await signOut(auth);
-
- currentUser = null;
- isAdmin = false;
-
+ currentUser=null;
+ isAdmin=false;
  showAccessOptions();
  showLogin("Sesión cerrada correctamente.");
 });
 
-// COMPROBAR SESIÓN AL ABRIR LA APLICACIÓN
-onAuthStateChanged(auth, async user => {
+// PROCESAR EL TOKEN ANTES DE ESCUCHAR LOS CAMBIOS DE SESIÓN
+await processTelegramLogin();
 
- if (authFlowBusy) return;
-
- if (!user) {
-
-  currentUser = null;
-  isAdmin = false;
-
+onAuthStateChanged(auth,async user=>{
+ if(authFlowBusy)return;
+ if(!user){
+  currentUser=null;
+  isAdmin=false;
   showLogin();
   return;
  }
-
- const provider = user.providerData.map(p => p.providerId);
- const usesEmailPassword = provider.includes("password");
-
- // EXIGIR VERIFICACIÓN A CUENTAS DE CORREO
- if (usesEmailPassword && !user.emailVerified) {
-
-  try {
-   await sendEmailVerification(user);
-  } catch(error) {
-   console.error(error);
-  }
-
+ const provider=user.providerData.map(p=>p.providerId);
+ const usesEmailPassword=provider.includes("password");
+ if(usesEmailPassword&&!user.emailVerified){
+  try{await sendEmailVerification(user);}catch(error){console.error(error);}
   await signOut(auth);
-
-  showLogin(
-   "Debes verificar tu correo electrónico antes de entrar."
-  );
-
+  showLogin("Debes verificar tu correo electrónico antes de entrar.");
   return;
  }
-
  await showAuthenticatedUser(user);
 });
 
-// NAVEGACIÓN
-window.showSection = function(id) {
-
- if (id === "admin" && !isAdmin) return;
-
- document.querySelectorAll(".section").forEach(s => {
-  s.classList.remove("active");
- });
-
+window.showSection=function(id){
+ if(id==="admin"&&!isAdmin)return;
+ document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
  $(id).classList.add("active");
 };
 
-// FUNCIONES DE DEMOSTRACIÓN
-window.demo = function() {
+window.demo=function(){
  alert("Función de demostración. Todavía no procesa dinero real.");
 };
 
-window.calculate = function() {
-
- const amount = Number($("amount").value);
- const from = $("fromCurrency").value;
- const to = $("toCurrency").value;
-
- if (!amount || amount <= 0) {
-
-  $("calculationResult").textContent =
-   "Introduce una cantidad válida.";
-
+window.calculate=function(){
+ const amount=Number($("amount").value);
+ const from=$("fromCurrency").value;
+ const to=$("toCurrency").value;
+ if(!amount||amount<=0){
+  $("calculationResult").textContent="Introduce una cantidad válida.";
   return;
  }
-
- $("calculationResult").textContent =
-  "Solicitud de cálculo: " + amount + " " + from +
-  " → " + to +
-  ". Consulta las tasas configuradas por administración.";
+ $("calculationResult").textContent="Solicitud de cálculo: "+amount+" "+from+" → "+to+". Consulta las tasas configuradas por administración.";
 };
 
-// CARGAR CONFIGURACIÓN ADMINISTRATIVA
-async function loadSettings() {
-
- try {
-
-  const snap = await getDoc(
-   doc(db,"settings","exchange")
-  );
-
-  if (!snap.exists()) return;
-
-  const d = snap.data();
-
-  $("rateUSD").value = d.rateUSD ?? "";
-  $("rateRUB").value = d.rateRUB ?? "";
-  $("rateUSDT").value = d.rateUSDT ?? "";
-  $("rateCUP").value = d.rateCUP ?? "";
-  $("rateBRL").value = d.rateBRL ?? "";
-  $("commission").value = d.commission ?? "";
-  $("p2pMin").value = d.p2pMin ?? "";
-  $("p2pMax").value = d.p2pMax ?? "";
-
- } catch(error) {
-
+async function loadSettings(){
+ try{
+  const snap=await getDoc(doc(db,"settings","exchange"));
+  if(!snap.exists())return;
+  const d=snap.data();
+  $("rateUSD").value=d.rateUSD??"";
+  $("rateRUB").value=d.rateRUB??"";
+  $("rateUSDT").value=d.rateUSDT??"";
+  $("rateCUP").value=d.rateCUP??"";
+  $("rateBRL").value=d.rateBRL??"";
+  $("commission").value=d.commission??"";
+  $("p2pMin").value=d.p2pMin??"";
+  $("p2pMax").value=d.p2pMax??"";
+ }catch(error){
   console.error(error);
-
-  $("adminMessage").textContent =
-   "No se pudieron cargar los ajustes.";
+  $("adminMessage").textContent="No se pudieron cargar los ajustes.";
  }
 }
 
-// GUARDAR CONFIGURACIÓN
-async function saveSettings(fields) {
-
- if (!isAdmin || !currentUser) {
-
-  $("adminMessage").textContent =
-   "Acceso de administrador requerido.";
-
+async function saveSettings(fields){
+ if(!isAdmin||!currentUser){
+  $("adminMessage").textContent="Acceso de administrador requerido.";
   return;
  }
-
- const data = {};
-
- for (const [key,id] of Object.entries(fields)) {
-
-  const value = $(id).value;
-
-  if (
-   value === "" ||
-   !Number.isFinite(Number(value))
-  ) {
-
-   $("adminMessage").textContent =
-    "Revisa los valores introducidos.";
-
+ const data={};
+ for(const [key,id] of Object.entries(fields)){
+  const value=$(id).value;
+  if(value===""||!Number.isFinite(Number(value))){
+   $("adminMessage").textContent="Revisa los valores introducidos.";
    return;
   }
-
-  data[key] = Number(value);
+  data[key]=Number(value);
  }
-
- try {
-
-  await setDoc(
-   doc(db,"settings","exchange"),
-   data,
-   {merge:true}
-  );
-
-  $("adminMessage").textContent =
-   "Configuración guardada correctamente.";
-
- } catch(error) {
-
+ try{
+  await setDoc(doc(db,"settings","exchange"),data,{merge:true});
+  $("adminMessage").textContent="Configuración guardada correctamente.";
+ }catch(error){
   console.error(error);
-
-  $("adminMessage").textContent =
-   "No se pudo guardar. Revisa Firebase.";
+  $("adminMessage").textContent="No se pudo guardar. Revisa Firebase.";
  }
 }
 
-$("saveRates").addEventListener("click", () =>
- saveSettings({
-  rateUSD:"rateUSD",
-  rateRUB:"rateRUB",
-  rateUSDT:"rateUSDT",
-  rateCUP:"rateCUP",
-  rateBRL:"rateBRL"
- })
-);
-
-$("saveCommission").addEventListener("click", () =>
- saveSettings({
-  commission:"commission"
- })
-);
-
-$("saveLimits").addEventListener("click", () =>
- saveSettings({
-  p2pMin:"p2pMin",
-  p2pMax:"p2pMax"
- })
-);
-
+$("saveRates").addEventListener("click",()=>saveSettings({
+ rateUSD:"rateUSD",rateRUB:"rateRUB",rateUSDT:"rateUSDT",rateCUP:"rateCUP",rateBRL:"rateBRL"
+}));
+$("saveCommission").addEventListener("click",()=>saveSettings({commission:"commission"}));
+$("saveLimits").addEventListener("click",()=>saveSettings({p2pMin:"p2pMin",p2pMax:"p2pMax"}));
 </script>
 </body>
 </html>
