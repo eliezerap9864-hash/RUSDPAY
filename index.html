@@ -5,7 +5,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RUSDPAY WALLET</title>
-
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
 <style>
@@ -159,7 +158,6 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
 
   <section id="home" class="section active">
     <h2>Mi billetera</h2>
-
     <div class="grid">
       <button class="action" onclick="demo()"><span>↗</span>Enviar</button>
       <button class="action" onclick="demo()"><span>↙</span>Recibir</button>
@@ -305,6 +303,10 @@ let isAdmin = false;
 let currentUser = null;
 let authFlowBusy = false;
 
+/* Solo mostrar una sesión después de que el usuario elija
+   expresamente Telegram o correo. */
+let allowSessionDisplay = false;
+
 function message(text) {
  $("loginMessage").textContent = text;
 }
@@ -333,7 +335,7 @@ $("backEmail").addEventListener("click", showAccessOptions);
 async function showAuthenticatedUser(user) {
  currentUser = user;
  isAdmin = false;
-  console.log("UID ACTUAL:", user.uid);
+
  $("loginScreen").classList.add("hidden");
  $("appScreen").classList.remove("hidden");
  $("userEmail").textContent = user.email || "Usuario de Telegram";
@@ -342,6 +344,10 @@ async function showAuthenticatedUser(user) {
 
  try {
   const adminSnap = await getDoc(doc(db, "admins", user.uid));
+
+  console.log("UID Firebase:", user.uid);
+  console.log("Documento admin existe:", adminSnap.exists());
+  console.log("Datos admin:", adminSnap.exists() ? adminSnap.data() : "No existe");
 
   isAdmin = adminSnap.exists() &&
             adminSnap.data().role === "admin";
@@ -352,6 +358,7 @@ async function showAuthenticatedUser(user) {
   } else {
    $("adminNav").classList.add("hidden");
   }
+
  } catch (error) {
   console.error("Error comprobando administrador:", error);
   $("adminNav").classList.add("hidden");
@@ -362,6 +369,7 @@ async function loginWithTelegramMiniApp() {
  const tg = window.Telegram?.WebApp;
 
  if (!tg || !tg.initData) {
+  message("Abre RUSDPAY desde Telegram para utilizar este acceso.");
   return false;
  }
 
@@ -390,21 +398,24 @@ async function loginWithTelegramMiniApp() {
   }
 
   const result = await signInWithCustomToken(auth, data.token);
+
+  allowSessionDisplay = true;
   await showAuthenticatedUser(result.user);
 
   return true;
 
  } catch (error) {
   console.error("Error Telegram Mini App:", error);
+  allowSessionDisplay = false;
   showLogin("No se pudo verificar Telegram. Inténtalo nuevamente.");
-  return true;
+  return false;
 
  } finally {
   authFlowBusy = false;
  }
 }
 
-// Acceso Telegram: Mini App o navegador externo
+// Telegram: el acceso solo ocurre cuando el usuario pulsa el botón.
 $("telegramAccessBtn").addEventListener("click", async () => {
  const tg = window.Telegram?.WebApp;
 
@@ -420,7 +431,7 @@ $("telegramAccessBtn").addEventListener("click", async () => {
  );
 });
 
-// Procesar el token del acceso OAuth tradicional
+// Procesar el token del acceso OAuth tradicional.
 async function processTelegramLogin() {
  const params = new URLSearchParams(window.location.hash.slice(1));
  const token = params.get("telegram_custom_token");
@@ -438,11 +449,15 @@ async function processTelegramLogin() {
 
  try {
   const result = await signInWithCustomToken(auth, token);
+
+  allowSessionDisplay = true;
   await showAuthenticatedUser(result.user);
+
   return true;
 
  } catch (error) {
   console.error("Error de acceso Telegram:", error);
+  allowSessionDisplay = false;
   showLogin("No se pudo validar tu acceso con Telegram.");
   return false;
 
@@ -470,19 +485,23 @@ $("loginForm").addEventListener("submit", async event => {
    try {
     await sendEmailVerification(result.user);
     await signOut(auth);
+    allowSessionDisplay = false;
     message("Tu correo todavía no está verificado. Revisa tu bandeja de entrada y spam.");
    } catch (error) {
     console.error(error);
     await signOut(auth);
+    allowSessionDisplay = false;
     message("No pudimos enviar el correo de verificación.");
    }
    return;
   }
 
+  allowSessionDisplay = true;
   await showAuthenticatedUser(result.user);
 
  } catch (error) {
   console.error(error);
+  allowSessionDisplay = false;
   message("No se pudo iniciar sesión. Revisa tu correo y contraseña.");
 
  } finally {
@@ -514,6 +533,7 @@ $("registerBtn").addEventListener("click", async () => {
   await sendEmailVerification(result.user);
   await signOut(auth);
 
+  allowSessionDisplay = false;
   message("¡Cuenta creada! Revisa tu correo y verifica la cuenta antes de entrar.");
 
  } catch (error) {
@@ -526,6 +546,7 @@ $("registerBtn").addEventListener("click", async () => {
 });
 
 $("logoutBtn").addEventListener("click", async () => {
+ allowSessionDisplay = false;
  await signOut(auth);
 
  currentUser = null;
@@ -535,7 +556,7 @@ $("logoutBtn").addEventListener("click", async () => {
  showLogin("Sesión cerrada correctamente.");
 });
 
-// Navegación
+// Navegación.
 window.showSection = function(id) {
  if (id === "admin" && !isAdmin) return;
 
@@ -566,7 +587,7 @@ window.calculate = function() {
   ". Consulta las tasas configuradas por administración.";
 };
 
-// Ajustes de administración
+// Ajustes de administración.
 async function loadSettings() {
  try {
   const snap = await getDoc(doc(db, "settings", "exchange"));
@@ -643,22 +664,24 @@ $("saveLimits").addEventListener("click", () => {
  });
 });
 
-// Iniciar primero la autenticación recibida por Telegram
-const oauthProcessed = await processTelegramLogin();
+// Procesar únicamente el retorno OAuth.
+// Ya NO se inicia automáticamente la Mini App de Telegram.
+await processTelegramLogin();
 
-if (!oauthProcessed) {
- const tg = window.Telegram?.WebApp;
-
- if (tg && tg.initData) {
-  await loginWithTelegramMiniApp();
- }
-}
-
-// Escuchar el estado de autenticación de Firebase
+// Escuchar el estado de autenticación de Firebase.
 onAuthStateChanged(auth, async user => {
  if (authFlowBusy) return;
 
  if (!user) {
+  currentUser = null;
+  isAdmin = false;
+  showLogin();
+  return;
+ }
+
+ // Firebase puede conservar una sesión anterior.
+ // No la mostramos hasta que el usuario elija un método de acceso.
+ if (!allowSessionDisplay) {
   currentUser = null;
   isAdmin = false;
   showLogin();
@@ -675,6 +698,7 @@ onAuthStateChanged(auth, async user => {
    console.error(error);
   }
 
+  allowSessionDisplay = false;
   await signOut(auth);
   showLogin("Debes verificar tu correo electrónico antes de entrar.");
   return;
