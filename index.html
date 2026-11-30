@@ -9,696 +9,93 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
 <style>
-:root {
-  --bg:#071426;
-  --panel:#10233d;
-  --panel2:#142c4b;
-  --blue:#1677ff;
-  --cyan:#36b9ff;
-  --white:#f4f8ff;
-  --muted:#91a7c3;
-  --border:#244363;
-}
-
-* {
-  box-sizing:border-box;
-}
-
-body {
-  margin:0;
-  background:var(--bg);
-  color:var(--white);
-  font-family:Arial,sans-serif;
-  padding-bottom:100px;
-}
-
-button,input,select {
-  font:inherit;
-}
-
-button {
-  border:0;
-  border-radius:12px;
-  padding:13px 17px;
-  cursor:pointer;
-  font-weight:bold;
-}
-
-.primary {
-  background:linear-gradient(110deg,#1268ed,#20a8ff);
-  color:white;
-}
-
-.secondary {
-  background:#193858;
-  color:white;
-  border:1px solid var(--border);
-}
-
-input,select {
-  width:100%;
-  padding:14px;
-  margin:7px 0 15px;
-  border:1px solid var(--border);
-  border-radius:11px;
-  background:#091a30;
-  color:white;
-}
-
-label {
-  color:#b6c8df;
-  font-size:13px;
-}
-
-h1,h2,h3 {
-  margin-top:0;
-}
-
-small,.muted {
-  color:var(--muted);
-}
-
-.hidden {
-  display:none!important;
-}
-
-.container {
-  max-width:950px;
-  margin:auto;
-  padding:18px;
-}
-
-.logo {
-  font-size:25px;
-  font-weight:900;
-  letter-spacing:1px;
-}
-
-.logo span {
-  color:#35aaff;
-}
-
-.card {
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:17px;
-  padding:20px;
-  margin:14px 0;
-}
-
-.center {
-  text-align:center;
-}
-
-.login-wrap {
-  max-width:440px;
-  margin:35px auto;
-}
-
-.balance {
-  background:linear-gradient(125deg,#0755c9,#138ef5);
-  border-radius:20px;
-  padding:25px;
-  margin:20px 0;
-}
-
-.balance strong {
-  font-size:34px;
-  display:block;
-  margin:12px 0;
-}
-
-.topbar {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  flex-wrap:wrap;
-  padding:15px 0;
-}
-
-.section {
-  display:none;
-}
-
-.section.active {
-  display:block;
-}
-
-.notice {
-  border:1px solid #28547c;
-  background:#102a47;
-  border-radius:12px;
-  padding:12px;
-  color:#bcd8f7;
-  font-size:13px;
-  line-height:1.5;
-}
-
-.row {
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-  align-items:center;
-  flex-wrap:wrap;
-}
-
-hr {
-  border:0;
-  border-top:1px solid var(--border);
-  margin:18px 0;
-}
-
-button:disabled {
-  opacity:.5;
-  cursor:not-allowed;
-}
-
-footer {
-  text-align:center;
-  padding:25px;
-  color:var(--muted);
-  font-size:12px;
-}
-
-/* ACCESO */
-
-.access-option {
-  width:100%;
-  display:flex;
-  align-items:center;
-  gap:14px;
-  text-align:left;
-  padding:14px;
-  margin:12px 0;
-  background:#10243d;
-  border:1px solid #244363;
-  border-radius:17px;
-  color:white;
-}
-
-.access-option:hover {
-  background:#163454;
-  border-color:#36b9ff;
-}
-
-.access-icon {
-  width:54px;
-  height:54px;
-  min-width:54px;
-  border-radius:50%;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  background:#2863a0;
-  color:white;
-}
-
-.access-icon svg {
-  width:26px;
-  height:26px;
-  fill:none;
-  stroke:currentColor;
-  stroke-width:2;
-  stroke-linecap:round;
-  stroke-linejoin:round;
-}
-
-.access-icon.telegram {
-  background:#1689d5;
-}
-
-.access-icon.telegram svg {
-  fill:white;
-  stroke:none;
-}
-
-.access-info {
-  flex:1;
-}
-
-.access-info strong {
-  display:block;
-  margin-bottom:5px;
-}
-
-.access-info small {
-  display:block;
-  font-size:12px;
-}
-
-.access-arrow {
-  color:#69b9ff;
-  font-size:23px;
-}
-
-.form-title {
-  margin:8px 0 18px;
-}
-
-/* CUATRO ACCIONES PRINCIPALES */
-
-.action-grid {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:14px;
-  width:100%;
-  margin:20px 0;
-}
-
-.action-btn {
-  min-width:0;
-  min-height:108px;
-  padding:14px 8px;
-  border:1px solid rgba(0,190,255,.25);
-  border-radius:18px;
-  background:linear-gradient(145deg,#102b49,#091a30);
-  color:#fff;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:10px;
-  font-size:13px;
-  font-weight:600;
-}
-
-.action-icon {
-  font-size:35px;
-  line-height:1;
-}
-
-.action-btn:active {
-  transform:scale(.97);
-}
-
-/* ACCESO PERFIL SUPERIOR */
-
-.profile-container {
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:3px;
-}
-
-.profile-avatar {
-  position:relative;
-  width:46px!important;
-  height:46px!important;
-  min-width:46px!important;
-  min-height:46px!important;
-  border-radius:50%!important;
-  background:linear-gradient(125deg,#0755c9,#138ef5)!important;
-  color:white;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:22px;
-  border:2px solid rgba(255,255,255,.2)!important;
-  box-shadow:none!important;
-  padding:0!important;
-  margin:0;
-  overflow:hidden;
-  cursor:pointer;
-  outline:none!important;
-  -webkit-tap-highlight-color:transparent;
-  appearance:none;
-}
-
-.profile-avatar img {
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  border-radius:50%;
-  display:block;
-}
-
-.profile-avatar > #headerAvatarIcon {
-  width:100%;
-  height:100%;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-}
-
-.profile-avatar > #headerAvatarIcon img {
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  border-radius:50%;
-}
-
-/* INDICADOR AGREGAR FOTO */
-
-.profile-add-indicator {
-  position:absolute;
-  right:-2px;
-  bottom:-2px;
-  width:19px!important;
-  height:19px!important;
-  min-width:19px!important;
-  min-height:19px!important;
-  border-radius:50%;
-  background:#36b9ff;
-  color:white;
-  border:2px solid #071426;
-  font-size:14px;
-  font-weight:bold;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  line-height:1;
-  padding:0;
-  z-index:2;
-  pointer-events:none;
-}
-
-.profile-avatar.has-photo .profile-add-indicator {
-  display:none;
-}
-
-.profile-avatar:focus,
-.profile-avatar:focus-visible,
-.profile-avatar:active {
-  outline:none!important;
-  box-shadow:none!important;
-}
-
-.profile-avatar:active {
-  transform:scale(.94);
-}
-
-.profile-label {
-  display:block;
-  color:#91a7c3;
-  font-size:12px;
-  font-weight:normal;
-  text-align:center;
-  margin:0;
-  padding:0;
-  pointer-events:none;
-}
-
-/* BARRA INFERIOR */
-
-.bottom-nav {
-  position:fixed;
-  bottom:10px;
-  left:10px;
-  right:10px;
-  z-index:100;
-  display:flex;
-  justify-content:space-around;
-  align-items:center;
-  padding:10px 4px;
-  border:1px solid rgba(0,190,255,.25);
-  border-radius:20px;
-  background:rgba(5,18,35,.97);
-  box-shadow:0 8px 30px rgba(0,0,0,.4);
-  backdrop-filter:blur(14px);
-}
-
-.bottom-nav button {
-  flex:1;
-  min-width:0;
-  border:0;
-  border-radius:12px;
-  background:transparent;
-  color:#a9c1db;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:5px;
-  padding:7px 2px;
-  font-size:21px;
-}
-
-.bottom-nav button small {
-  font-size:10px;
-  color:inherit;
-  white-space:nowrap;
-}
-
-.bottom-nav button.active {
-  color:#36b9ff;
-  background:rgba(22,119,255,.13);
-}
-
-/* MENÚ DE PERFIL */
-
-.profile-overlay {
-  display:none;
-  position:fixed;
-  inset:0;
-  z-index:200;
-  background:rgba(0,0,0,.72);
-  align-items:flex-end;
-  justify-content:center;
-}
-
-.profile-overlay.active {
-  display:flex;
-}
-
-.profile-sheet {
-  width:100%;
-  max-width:600px;
-  max-height:88vh;
-  overflow:hidden;
-  border-radius:24px 24px 0 0;
-  background:#081a30;
-  border:1px solid rgba(0,190,255,.25);
-  color:white;
-  box-shadow:0 -10px 40px rgba(0,0,0,.4);
-  animation:profileUp .22s ease-out;
-}
-
-@keyframes profileUp {
-  from {
-    transform:translateY(35px);
-    opacity:.5;
-  }
-  to {
-    transform:translateY(0);
-    opacity:1;
-  }
-}
-
-.profile-header {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:17px 20px;
-  border-bottom:1px solid rgba(255,255,255,.1);
-}
-
-.profile-header h2 {
-  margin:0;
-  font-size:20px;
-}
-
-.profile-header button {
-  border:0;
-  background:transparent;
-  color:white;
-  font-size:23px;
-  padding:5px 10px;
-}
-
-.profile-user {
-  display:flex;
-  align-items:center;
-  gap:13px;
-  padding:16px 18px;
-  background:#102640;
-  border-bottom:1px solid rgba(255,255,255,.07);
-}
-
-.profile-user-icon {
-  width:46px;
-  height:46px;
-  min-width:46px;
-  min-height:46px;
-  border-radius:50%;
-  background:linear-gradient(135deg,#1677ff,#36b9ff);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:23px;
-  overflow:hidden;
-  cursor:pointer;
-  outline:none!important;
-  box-shadow:none!important;
-  -webkit-tap-highlight-color:transparent;
-  appearance:none;
-}
-
-.profile-user-icon img {
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  border-radius:50%;
-}
-
-.profile-user-icon span {
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  width:100%;
-  height:100%;
-}
-
-.profile-user-icon:focus,
-.profile-user-icon:focus-visible,
-.profile-user-icon:active {
-  outline:none!important;
-  box-shadow:none!important;
-}
-
-.profile-user-info {
-  min-width:0;
-  flex:1;
-}
-
-.profile-user-info strong {
-  display:block;
-  font-size:15px;
-  overflow-wrap:anywhere;
-}
-
-.profile-user-info small {
-  font-size:12px;
-}
-
-.profile-content {
-  padding:10px 18px 25px;
-  overflow-y:auto;
-  max-height:calc(88vh - 135px);
-  overscroll-behavior:contain;
-}
-
-.profile-content h3 {
-  color:#36b9ff;
-  font-size:13px;
-  margin:22px 0 9px;
-  letter-spacing:.5px;
-}
-
-.profile-content > button {
-  width:100%;
-  min-height:49px;
-  display:flex;
-  align-items:center;
-  text-align:left;
-  padding:12px 14px;
-  margin:6px 0;
-  border:1px solid rgba(255,255,255,.07);
-  border-radius:13px;
-  background:#102640;
-  color:#fff;
-  font-size:15px;
-  font-weight:500;
-  transition:background .15s,border-color .15s;
-}
-
-.profile-content > button:active {
-  background:#193858;
-  border-color:#36b9ff;
-}
-
-.profile-content .remove-photo-button {
-  background:#63232c;
-  border-color:#9c3542;
-  color:white;
-  justify-content:center;
-  font-size:13px;
-  min-height:40px;
-  margin-top:10px;
-}
-
-.profile-content .remove-photo-button:active {
-  background:#792b35;
-  border-color:#9c3542;
-}
-
-.profile-content .logout-button {
-  margin-top:25px;
-  justify-content:center;
-  background:#63232c;
-  border-color:#9c3542;
-  font-weight:bold;
-}
-
-.profile-admin-button {
-  background:#153d61!important;
-  border-color:#2585c4!important;
-}
-
-/* QUITAR CONTORNO Y DESTELLO AL PULSAR */
-
-button,
-.profile-content button,
-.profile-header button,
-.profile-avatar,
-.profile-user-icon {
-  -webkit-tap-highlight-color:transparent;
-}
-
-button:focus,
-button:focus-visible,
-button:active,
-.profile-content button:focus,
-.profile-content button:focus-visible,
-.profile-content button:active {
-  outline:none!important;
-  box-shadow:none!important;
-}
-
-/* RESPONSIVE */
-
-@media(min-width:650px) {
-  .action-grid {
-    grid-template-columns:repeat(4,minmax(0,1fr));
-  }
-
-  .container {
-    padding:25px;
-  }
-
-  .profile-overlay {
-    align-items:center;
-  }
-
-  .profile-sheet {
-    border-radius:22px;
-    max-height:85vh;
-  }
-
-  .profile-content {
-    max-height:calc(85vh - 135px);
-  }
-}
-
-@media(max-width:360px) {
-  .bottom-nav button {
-    font-size:18px;
-  }
-
-  .bottom-nav button small {
-    font-size:9px;
-  }
-
-  .action-icon {
-    font-size:32px;
-  }
-}
+:root{--bg:#071426;--panel:#10233d;--panel2:#142c4b;--blue:#1677ff;--cyan:#36b9ff;--white:#f4f8ff;--muted:#91a7c3;--border:#244363}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif;padding-bottom:100px}
+button,input,select{font:inherit}
+button{border:0;border-radius:12px;padding:13px 17px;cursor:pointer;font-weight:bold}
+.primary{background:linear-gradient(110deg,#1268ed,#20a8ff);color:white}
+.secondary{background:#193858;color:white;border:1px solid var(--border)}
+input,select{width:100%;padding:14px;margin:7px 0 15px;border:1px solid var(--border);border-radius:11px;background:#091a30;color:white}
+label{color:#b6c8df;font-size:13px}
+h1,h2,h3{margin-top:0}
+small,.muted{color:var(--muted)}
+.hidden{display:none!important}
+.container{max-width:950px;margin:auto;padding:18px}
+.logo{font-size:25px;font-weight:900;letter-spacing:1px}
+.logo span{color:#35aaff}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:17px;padding:20px;margin:14px 0}
+.center{text-align:center}
+.login-wrap{max-width:440px;margin:35px auto}
+.balance{background:linear-gradient(125deg,#0755c9,#138ef5);border-radius:20px;padding:25px;margin:20px 0}
+.balance strong{font-size:34px;display:block;margin:12px 0}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:15px 0}
+.section{display:none}
+.section.active{display:block}
+.notice{border:1px solid #28547c;background:#102a47;border-radius:12px;padding:12px;color:#bcd8f7;font-size:13px;line-height:1.5}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+hr{border:0;border-top:1px solid var(--border);margin:18px 0}
+button:disabled{opacity:.5;cursor:not-allowed}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
+.access-option{width:100%;display:flex;align-items:center;gap:14px;text-align:left;padding:14px;margin:12px 0;background:#10243d;border:1px solid #244363;border-radius:17px;color:white}
+.access-option:hover{background:#163454;border-color:#36b9ff}
+.access-icon{width:54px;height:54px;min-width:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#2863a0;color:white}
+.access-icon svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.access-icon.telegram{background:#1689d5}
+.access-icon.telegram svg{fill:white;stroke:none}
+.access-info{flex:1}
+.access-info strong{display:block;margin-bottom:5px}
+.access-info small{display:block;font-size:12px}
+.access-arrow{color:#69b9ff;font-size:23px}
+.form-title{margin:8px 0 18px}
+.action-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:100%;margin:20px 0}
+.action-btn{min-width:0;min-height:108px;padding:14px 8px;border:1px solid rgba(0,190,255,.25);border-radius:18px;background:linear-gradient(145deg,#102b49,#091a30);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:13px;font-weight:600}
+.action-icon{font-size:35px;line-height:1}
+.action-btn:active{transform:scale(.97)}
+.profile-container{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.profile-avatar{position:relative;width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important;border-radius:50%!important;background:linear-gradient(125deg,#0755c9,#138ef5)!important;color:white;display:flex;align-items:center;justify-content:center;font-size:22px;border:2px solid rgba(255,255,255,.2)!important;box-shadow:none!important;padding:0!important;margin:0;overflow:hidden;cursor:pointer;outline:none!important;-webkit-tap-highlight-color:transparent;appearance:none}
+.profile-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.profile-avatar>#headerAvatarIcon{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.profile-add-indicator{position:absolute;right:-2px;bottom:-2px;width:19px!important;height:19px!important;min-width:19px!important;min-height:19px!important;border-radius:50%;background:#36b9ff;color:white;border:2px solid #071426;font-size:14px;font-weight:bold;display:flex;align-items:center;justify-content:center;line-height:1;padding:0;z-index:2;pointer-events:none}
+.profile-avatar.has-photo .profile-add-indicator{display:none}
+.profile-avatar:focus,.profile-avatar:focus-visible,.profile-avatar:active{outline:none!important;box-shadow:none!important}
+.profile-avatar:active{transform:scale(.94)}
+.profile-label{display:block;color:#91a7c3;font-size:12px;font-weight:normal;text-align:center;margin:0;padding:0;pointer-events:none}
+.bottom-nav{position:fixed;bottom:10px;left:10px;right:10px;z-index:100;display:flex;justify-content:space-around;align-items:center;padding:10px 4px;border:1px solid rgba(0,190,255,.25);border-radius:20px;background:rgba(5,18,35,.97);box-shadow:0 8px 30px rgba(0,0,0,.4);backdrop-filter:blur(14px)}
+.bottom-nav button{flex:1;min-width:0;border:0;border-radius:12px;background:transparent;color:#a9c1db;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:7px 2px;font-size:21px}
+.bottom-nav button small{font-size:10px;color:inherit;white-space:nowrap}
+.bottom-nav button.active{color:#36b9ff;background:rgba(22,119,255,.13)}
+.profile-overlay{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.72);align-items:flex-end;justify-content:center}
+.profile-overlay.active{display:flex}
+.profile-sheet{width:100%;max-width:600px;max-height:88vh;overflow:hidden;border-radius:24px 24px 0 0;background:#081a30;border:1px solid rgba(0,190,255,.25);color:white;box-shadow:0 -10px 40px rgba(0,0,0,.4);animation:profileUp .22s ease-out}
+@keyframes profileUp{from{transform:translateY(35px);opacity:.5}to{transform:translateY(0);opacity:1}}
+.profile-header{display:flex;align-items:center;justify-content:space-between;padding:17px 20px;border-bottom:1px solid rgba(255,255,255,.1)}
+.profile-header h2{margin:0;font-size:20px}
+.profile-header button{border:0;background:transparent;color:white;font-size:23px;padding:5px 10px}
+.profile-user{display:flex;align-items:center;gap:13px;padding:16px 18px;background:#102640;border-bottom:1px solid rgba(255,255,255,.07)}
+.profile-user-icon{width:46px;height:46px;min-width:46px;min-height:46px;border-radius:50%;background:linear-gradient(135deg,#1677ff,#36b9ff);display:flex;align-items:center;justify-content:center;font-size:23px;overflow:hidden;cursor:pointer;outline:none!important;box-shadow:none!important;-webkit-tap-highlight-color:transparent;appearance:none}
+.profile-user-icon img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.profile-user-icon span{display:flex;align-items:center;justify-content:center;width:100%;height:100%}
+.profile-user-info{min-width:0;flex:1}
+.profile-user-info strong{display:block;font-size:15px;overflow-wrap:anywhere}
+.profile-user-info small{font-size:12px}
+.profile-content{padding:10px 18px 25px;overflow-y:auto;max-height:calc(88vh - 135px);overscroll-behavior:contain}
+.profile-content h3{color:#36b9ff;font-size:13px;margin:22px 0 9px;letter-spacing:.5px}
+.profile-content>button{width:100%;min-height:49px;display:flex;align-items:center;text-align:left;padding:12px 14px;margin:6px 0;border:1px solid rgba(255,255,255,.07);border-radius:13px;background:#102640;color:#fff;font-size:15px;font-weight:500;transition:background .15s,border-color .15s}
+.profile-content>button:active{background:#193858;border-color:#36b9ff}
+.profile-content .remove-photo-button{background:#63232c;border-color:#9c3542;color:white;justify-content:center;font-size:13px;min-height:40px;margin-top:10px}
+.profile-content .logout-button{margin-top:25px;justify-content:center;background:#63232c;border-color:#9c3542;font-weight:bold}
+.profile-admin-button{background:#153d61!important;border-color:#2585c4!important}
+button,.profile-content button,.profile-header button,.profile-avatar,.profile-user-icon{-webkit-tap-highlight-color:transparent}
+button:focus,button:focus-visible,button:active,.profile-content button:focus,.profile-content button:focus-visible,.profile-content button:active{outline:none!important;box-shadow:none!important}
+.otp-code{font-size:27px!important;text-align:center;letter-spacing:9px;font-weight:bold}
+.status-message{font-size:13px;line-height:1.5;min-height:20px}
+@media(min-width:650px){.action-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.container{padding:25px}.profile-overlay{align-items:center}.profile-sheet{border-radius:22px;max-height:85vh}.profile-content{max-height:calc(85vh - 135px)}}
+@media(max-width:360px){.bottom-nav button{font-size:18px}.bottom-nav button small{font-size:9px}.action-icon{font-size:32px}}
 </style>
 </head>
 
 <body>
-
 <div class="container">
 
 <header class="topbar">
@@ -706,118 +103,74 @@ button:active,
   <small>WALLET DIGITAL</small>
 </header>
 
-<!-- ACCESO -->
-
 <div id="loginScreen" class="login-wrap">
   <div class="card center">
-
     <div class="logo">RUSD<span>PAY</span></div>
-
     <h2 style="margin-top:22px">Bienvenido a tu wallet</h2>
     <p class="muted">Elige cómo quieres acceder</p>
 
     <div id="accessOptions">
-
       <button class="access-option" id="emailAccessBtn">
         <span class="access-icon">
-          <svg viewBox="0 0 24 24">
-            <rect x="3" y="5" width="18" height="14" rx="2"/>
-            <path d="m3 7 9 6 9-6"/>
-          </svg>
+          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
         </span>
-        <span class="access-info">
-          <strong>Correo electrónico</strong>
-          <small>Accede con correo y contraseña</small>
-        </span>
+        <span class="access-info"><strong>Correo electrónico</strong><small>Accede con correo y contraseña</small></span>
         <span class="access-arrow">›</span>
       </button>
 
       <button class="access-option" id="telegramAccessBtn">
         <span class="access-icon telegram">
-          <svg viewBox="0 0 24 24">
-            <path d="M21.5 3.5 18.3 20c-.2 1.1-.9 1.3-1.8.8l-5-3.7-2.4 2.3c-.3.3-.6.6-1.2.6l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.3L5.5 13.4.6 11.9c-1.1-.3-1.1-1 .2-1.5L20 3c.9-.3 1.7.2 1.5.5Z"/>
-          </svg>
+          <svg viewBox="0 0 24 24"><path d="M21.5 3.5 18.3 20c-.2 1.1-.9 1.3-1.8.8l-5-3.7-2.4 2.3c-.3.3-.6.6-1.2.6l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.3L5.5 13.4.6 11.9c-1.1-.3-1.1-1 .2-1.5L20 3c.9-.3 1.7.2 1.5.5Z"/></svg>
         </span>
-        <span class="access-info">
-          <strong>Telegram</strong>
-          <small>Accede con tu cuenta de Telegram</small>
-        </span>
+        <span class="access-info"><strong>Telegram</strong><small>Accede con tu cuenta de Telegram</small></span>
         <span class="access-arrow">›</span>
       </button>
-
     </div>
 
     <div id="emailPanel" class="hidden">
-
       <button class="secondary" id="backEmail">← Volver</button>
-
       <h3 class="form-title">Acceso con correo</h3>
 
-      <form id="loginForm">
-        <label>Correo electrónico</label>
-        <input id="email" type="email"
-          placeholder="Tu correo"
-          autocomplete="email" required>
+      <div id="credentialsPanel">
+        <form id="loginForm">
+          <label>Correo electrónico</label>
+          <input id="email" type="email" placeholder="Tu correo" autocomplete="email" required>
+          <label>Contraseña</label>
+          <input id="password" type="password" placeholder="Tu contraseña" autocomplete="current-password" required>
+          <button class="primary" style="width:100%" type="submit">Iniciar sesión</button>
+        </form>
+        <hr>
+        <button class="secondary" style="width:100%" id="registerBtn">Crear una cuenta</button>
+      </div>
 
-        <label>Contraseña</label>
-        <input id="password" type="password"
-          placeholder="Tu contraseña"
-          autocomplete="current-password" required>
-
-        <button class="primary" style="width:100%" type="submit">
-          Iniciar sesión
-        </button>
-      </form>
-
-      <hr>
-
-      <button class="secondary" style="width:100%" id="registerBtn">
-        Crear una cuenta
-      </button>
-
+      <div id="otpPanel" class="hidden">
+        <h3>Verificación de seguridad</h3>
+        <p class="muted" id="otpDescription">Hemos enviado un código de 5 dígitos a tu correo.</p>
+        <label>Código de verificación</label>
+        <input id="otpCode" class="otp-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="5" placeholder="00000">
+        <button class="primary" id="verifyOtpBtn" style="width:100%">Verificar código</button>
+        <button class="secondary" id="cancelOtpBtn" style="width:100%;margin-top:10px">← Volver</button>
+      </div>
     </div>
 
-    <p id="loginMessage" class="muted"></p>
-
+    <p id="loginMessage" class="muted status-message" aria-live="polite"></p>
   </div>
 
   <div class="notice">
-    El acceso por correo requiere verificación mediante un enlace enviado a tu bandeja de entrada. También puedes acceder con Telegram.
+    El acceso y el registro por correo requieren una contraseña y un código de seguridad de 5 dígitos enviado al correo electrónico.
   </div>
 </div>
 
-<!-- APLICACIÓN -->
-
 <div id="appScreen" class="hidden">
-
   <div class="topbar">
-
-    <div>
-      <strong>Hola, bienvenido</strong>
-      <div id="userEmail" class="muted"></div>
-    </div>
-
-    <!-- PERFIL -->
-
+    <div><strong>Hola, bienvenido</strong><div id="userEmail" class="muted"></div></div>
     <div class="profile-container">
-
-      <button
-        id="headerAvatar"
-        class="profile-avatar"
-        onclick="openProfile()"
-        aria-label="Abrir perfil">
-
+      <button id="headerAvatar" class="profile-avatar" onclick="openProfile()" aria-label="Abrir perfil">
         <span id="headerAvatarIcon">👤</span>
-
-        <span id="headerAddPhoto"
-              class="profile-add-indicator">+</span>
-
+        <span id="headerAddPhoto" class="profile-add-indicator">+</span>
       </button>
-
       <small class="profile-label">Perfil</small>
-
     </div>
-
   </div>
 
   <div class="balance">
@@ -825,374 +178,142 @@ button:active,
     <strong>0.00 RUSD</strong>
   </div>
 
-  <!-- INICIO -->
-
   <section id="home" class="section active">
-
     <h2>Mi billetera</h2>
-
     <div class="action-grid">
-
-      <button class="action-btn" onclick="demo()">
-        <span class="action-icon">📤</span>
-        <span>Enviar RUSD</span>
-      </button>
-
-      <button class="action-btn" onclick="demo()">
-        <span class="action-icon">📥</span>
-        <span>Recibir RUSD</span>
-      </button>
-
-      <button class="action-btn" onclick="showWithdraw()">
-        <span class="action-icon">⤴️</span>
-        <span>Extraer</span>
-      </button>
-
-      <button class="action-btn" onclick="showDeposit()">
-        <span class="action-icon">⤵️</span>
-        <span>Depositar</span>
-      </button>
-
+      <button class="action-btn" onclick="demo()"><span class="action-icon">📤</span><span>Enviar RUSD</span></button>
+      <button class="action-btn" onclick="demo()"><span class="action-icon">📥</span><span>Recibir RUSD</span></button>
+      <button class="action-btn" onclick="showWithdraw()"><span class="action-icon">⤴️</span><span>Extraer</span></button>
+      <button class="action-btn" onclick="showDeposit()"><span class="action-icon">⤵️</span><span>Depositar</span></button>
     </div>
-
     <div class="card">
       <h3>Monedas disponibles</h3>
       <p>RUB · USD · USDT · CUP · BRL</p>
-      <p class="muted">
-        Todas las operaciones se expresan en RUSD como saldo interno.
-      </p>
+      <p class="muted">Todas las operaciones se expresan en RUSD como saldo interno.</p>
     </div>
-
   </section>
-
-  <!-- CAMBIAR -->
 
   <section id="exchange" class="section">
-
     <h2>Cambiar monedas</h2>
-
     <div class="card">
-
       <label>Quiero cambiar desde</label>
-
-      <select id="fromCurrency">
-        <option>USD</option>
-        <option>RUB</option>
-        <option>USDT</option>
-        <option>CUP</option>
-        <option>BRL</option>
-        <option>RUSD</option>
-      </select>
-
+      <select id="fromCurrency"><option>USD</option><option>RUB</option><option>USDT</option><option>CUP</option><option>BRL</option><option>RUSD</option></select>
       <label>Quiero cambiar hacia</label>
-
-      <select id="toCurrency">
-        <option>RUSD</option>
-        <option>USD</option>
-        <option>RUB</option>
-        <option>USDT</option>
-        <option>CUP</option>
-        <option>BRL</option>
-      </select>
-
+      <select id="toCurrency"><option>RUSD</option><option>USD</option><option>RUB</option><option>USDT</option><option>CUP</option><option>BRL</option></select>
       <label>Cantidad</label>
       <input id="amount" type="number" min="0" placeholder="Introduce cantidad">
-
-      <button class="primary" style="width:100%" onclick="calculate()">
-        Calcular cambio
-      </button>
-
+      <button class="primary" style="width:100%" onclick="calculate()">Calcular cambio</button>
       <h3 id="calculationResult"></h3>
-
     </div>
-
-    <div class="notice">
-      La cotización debe ser configurada por el administrador. El cálculo mostrado es orientativo y no ejecuta una operación.
-    </div>
-
+    <div class="notice">La cotización debe ser configurada por el administrador. El cálculo mostrado es orientativo y no ejecuta una operación.</div>
   </section>
-
-  <!-- P2P -->
 
   <section id="p2p" class="section">
-
     <h2>Mercado P2P</h2>
-
     <div class="card">
-
       <h3>Compra y venta entre usuarios</h3>
-
       <p>Publica ofertas y encuentra usuarios para intercambiar.</p>
-
-      <button class="primary" style="width:100%" onclick="demo()">
-        Crear oferta
-      </button>
-
+      <button class="primary" style="width:100%" onclick="demo()">Crear oferta</button>
       <hr>
-
-      <p class="muted">
-        El sistema P2P y su depósito en garantía todavía no están conectados.
-      </p>
-
+      <p class="muted">El sistema P2P y su depósito en garantía todavía no están conectados.</p>
     </div>
-
-    <div class="notice">
-      En una versión operativa, el RUSD del vendedor debe quedar bloqueado en un backend seguro y liberarse únicamente tras confirmar la recepción real del pago. Las capturas no bastan como prueba.
-    </div>
-
+    <div class="notice">En una versión operativa, el RUSD del vendedor debe quedar bloqueado en un backend seguro y liberarse únicamente tras confirmar la recepción real del pago. Las capturas no bastan como prueba.</div>
   </section>
-
-  <!-- HISTORIAL -->
 
   <section id="history" class="section">
-
     <h2>Historial</h2>
-
-    <div class="card">
-      <p class="muted">Todavía no hay operaciones registradas.</p>
-    </div>
-
+    <div class="card"><p class="muted">Todavía no hay operaciones registradas.</p></div>
   </section>
-
-  <!-- ADMINISTRACIÓN -->
 
   <section id="admin" class="section">
-
     <h2>Panel de administración</h2>
-
-    <div class="notice">
-      Configuración de tasas y comisiones de la plataforma.
-    </div>
-
+    <div class="notice">Configuración de tasas y comisiones de la plataforma.</div>
     <div class="card">
-
       <h3>Tasas de cambio</h3>
-
-      <label>USD → RUSD</label>
-      <input id="rateUSD" type="number" step="any">
-
-      <label>RUB → RUSD</label>
-      <input id="rateRUB" type="number" step="any">
-
-      <label>USDT → RUSD</label>
-      <input id="rateUSDT" type="number" step="any">
-
-      <label>CUP → RUSD</label>
-      <input id="rateCUP" type="number" step="any">
-
-      <label>BRL → RUSD</label>
-      <input id="rateBRL" type="number" step="any">
-
-      <button class="primary" style="width:100%" id="saveRates">
-        Guardar tasas
-      </button>
-
+      <label>USD → RUSD</label><input id="rateUSD" type="number" step="any">
+      <label>RUB → RUSD</label><input id="rateRUB" type="number" step="any">
+      <label>USDT → RUSD</label><input id="rateUSDT" type="number" step="any">
+      <label>CUP → RUSD</label><input id="rateCUP" type="number" step="any">
+      <label>BRL → RUSD</label><input id="rateBRL" type="number" step="any">
+      <button class="primary" style="width:100%" id="saveRates">Guardar tasas</button>
     </div>
-
     <div class="card">
-
       <h3>Comisión</h3>
-
-      <label>Comisión porcentual (%)</label>
-      <input id="commission" type="number" step="any">
-
-      <button class="primary" style="width:100%" id="saveCommission">
-        Guardar comisión
-      </button>
-
+      <label>Comisión porcentual (%)</label><input id="commission" type="number" step="any">
+      <button class="primary" style="width:100%" id="saveCommission">Guardar comisión</button>
     </div>
-
     <div class="card">
-
       <h3>Límites P2P</h3>
-
-      <label>Mínimo</label>
-      <input id="p2pMin" type="number">
-
-      <label>Máximo</label>
-      <input id="p2pMax" type="number">
-
-      <button class="primary" style="width:100%" id="saveLimits">
-        Guardar límites
-      </button>
-
+      <label>Mínimo</label><input id="p2pMin" type="number">
+      <label>Máximo</label><input id="p2pMax" type="number">
+      <button class="primary" style="width:100%" id="saveLimits">Guardar límites</button>
     </div>
-
     <p id="adminMessage" class="muted"></p>
-
   </section>
-
 </div>
 
-<!-- NAVEGACIÓN INFERIOR -->
-
 <nav id="bottomNav" class="bottom-nav hidden">
-
-  <button class="active" data-section="home" onclick="showSection('home')">
-    🏠
-    <small>Inicio</small>
-  </button>
-
-  <button data-section="exchange" onclick="showSection('exchange')">
-    🔄
-    <small>Cambiar</small>
-  </button>
-
-  <button data-section="p2p" onclick="showSection('p2p')">
-    🤝
-    <small>P2P</small>
-  </button>
-
-  <button data-section="history" onclick="showSection('history')">
-    📜
-    <small>Historial</small>
-  </button>
-
+  <button class="active" data-section="home" onclick="showSection('home')">🏠<small>Inicio</small></button>
+  <button data-section="exchange" onclick="showSection('exchange')">🔄<small>Cambiar</small></button>
+  <button data-section="p2p" onclick="showSection('p2p')">🤝<small>P2P</small></button>
+  <button data-section="history" onclick="showSection('history')">📜<small>Historial</small></button>
 </nav>
 
-<!-- MENÚ DE PERFIL -->
-
-<div id="profileOverlay" class="profile-overlay"
-     onclick="handleProfileBackdrop(event)">
-
+<div id="profileOverlay" class="profile-overlay" onclick="handleProfileBackdrop(event)">
   <div class="profile-sheet">
-
-    <div class="profile-header">
-      <h2>👤 Mi perfil</h2>
-      <button onclick="closeProfile()" aria-label="Cerrar">✕</button>
-    </div>
-
+    <div class="profile-header"><h2>👤 Mi perfil</h2><button onclick="closeProfile()" aria-label="Cerrar">✕</button></div>
     <div class="profile-user">
-
-      <!-- AVATAR CON FOTO -->
-
-      <div class="profile-user-icon"
-           onclick="document.getElementById('profilePhotoInput').click()"
-           role="button"
-           tabindex="0"
-           aria-label="Cambiar foto de perfil">
-
-        <img id="profilePhotoPreview"
-             class="hidden"
-             alt="Foto de perfil"
-             style="width:100%;height:100%;object-fit:cover;border-radius:50%">
-
+      <div class="profile-user-icon" onclick="document.getElementById('profilePhotoInput').click()" role="button" tabindex="0" aria-label="Cambiar foto de perfil">
+        <img id="profilePhotoPreview" class="hidden" alt="Foto de perfil" style="width:100%;height:100%;object-fit:cover;border-radius:50%">
         <span id="profilePhotoEmoji">👤</span>
-
       </div>
-
-      <!-- SELECCIÓN DE FOTO -->
-
-      <input
-        type="file"
-        id="profilePhotoInput"
-        accept="image/*"
-        class="hidden">
-
-      <div class="profile-user-info">
-        <strong id="profileUserName">Mi cuenta</strong>
-        <small>Cuenta RUSDPAY · Toca la foto para cambiarla</small>
-      </div>
-
+      <input type="file" id="profilePhotoInput" accept="image/*" class="hidden">
+      <div class="profile-user-info"><strong id="profileUserName">Mi cuenta</strong><small>Cuenta RUSDPAY · Toca la foto para cambiarla</small></div>
     </div>
-
     <div class="profile-content">
-
-      <!-- QUITAR FOTO -->
-
-      <button
-        id="removeProfilePhoto"
-        type="button"
-        class="remove-photo-button hidden"
-        onclick="removeProfilePhoto()">
-        🗑️ Quitar foto
-      </button>
-
+      <button id="removeProfilePhoto" type="button" class="remove-photo-button hidden" onclick="removeProfilePhoto()">🗑️ Quitar foto</button>
       <h3>🎨 APARIENCIA</h3>
-
       <button onclick="profileOption('Tema')">🌗 Tema</button>
       <button onclick="profileOption('Fuente')">🔤 Fuente</button>
       <button onclick="profileOption('Idioma')">🌍 Idioma</button>
-
       <h3>👤 PERFIL</h3>
-
       <button onclick="profileOption('Datos personales')">🪪 Datos personales</button>
       <button onclick="profileOption('Verificar celular')">📱 Verificar celular</button>
       <button onclick="profileOption('Verificar Telegram')">✈️ Verificar Telegram</button>
       <button onclick="profileOption('GOLD / Suscripción GOLD')">⭐ GOLD / Suscripción GOLD</button>
       <button onclick="profileOption('Invitar amigos')">🎁 Invitar amigos</button>
-
       <h3>🔐 SEGURIDAD</h3>
-
       <button onclick="profileOption('Cambiar contraseña')">🔑 Cambiar contraseña</button>
       <button onclick="profileOption('Face ID / Touch ID')">🧬 Face ID / Touch ID</button>
       <button onclick="profileOption('Passkeys')">🗝️ Passkeys</button>
       <button onclick="profileOption('Bloqueo de app')">🔒 Bloqueo de app</button>
       <button onclick="profileOption('Verificación de identidad')">🛡️ Verificación de identidad</button>
       <button onclick="profileOption('Eliminar cuenta')">🗑️ Eliminar cuenta</button>
-
       <h3>🔔 NOTIFICACIONES</h3>
-
       <button onclick="profileOption('Envío de notificaciones')">🔔 Envío de notificaciones</button>
-
       <h3>💳 PAGOS</h3>
-
       <button onclick="profileOption('Métodos de pago')">💳 Métodos de pago</button>
       <button onclick="profileOption('Contactos')">👥 Contactos</button>
-
-      <!-- SOLO ADMINISTRADORES -->
-
       <div id="profileAdminOption" class="hidden">
-
         <h3>⚙️ ADMINISTRACIÓN</h3>
-
-        <button class="profile-admin-button" onclick="openAdminFromProfile()">
-          🛠️ Panel de administración
-        </button>
-
+        <button class="profile-admin-button" onclick="openAdminFromProfile()">🛠️ Panel de administración</button>
       </div>
-
-      <button class="logout-button" onclick="logoutUser()">
-        🚪 Cerrar sesión
-      </button>
-
+      <button class="logout-button" onclick="logoutUser()">🚪 Cerrar sesión</button>
     </div>
-
   </div>
-
 </div>
 
-<footer>
-  RUSDPAY WALLET · Plataforma digital<br>
-  Versión de demostración
-</footer>
-
+<footer>RUSDPAY WALLET · Plataforma digital<br>Versión de demostración</footer>
 </div>
 
 <script type="module">
-
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {
-  initializeApp
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-
-import {
-  getAuth,
-  signInWithEmailAndPassword,
-  createUserWithEmailAndPassword,
-  sendEmailVerification,
-  onAuthStateChanged,
-  signOut,
-  signInWithCustomToken
+  getAuth,onAuthStateChanged,signOut,signInWithCustomToken
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getFirestore,doc,getDoc,setDoc} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-import {
-  getFirestore,
-  doc,
-  getDoc,
-  setDoc
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-
-const firebaseConfig = {
+const firebaseConfig={
   apiKey:"AIzaSyD_XLGqJHsHCWX-jJsWGplDkbLu6GGD3KU",
   authDomain:"rusdpay.firebaseapp.com",
   projectId:"rusdpay",
@@ -1201,890 +322,510 @@ const firebaseConfig = {
   appId:"1:519480317804:web:55872c0371e022991ac549"
 };
 
-const TELEGRAM_MINIAPP_ENDPOINT =
-"https://rusdpay-auth.eliezerap1998.workers.dev/telegram-miniapp";
+const WORKER_URL="https://rusdpay-auth.eliezerap1998.workers.dev";
+const TELEGRAM_MINIAPP_ENDPOINT=WORKER_URL+"/telegram-miniapp";
+const EMAIL_START_LOGIN=WORKER_URL+"/email/start-login";
+const EMAIL_START_REGISTER=WORKER_URL+"/email/start-register";
+const EMAIL_VERIFY=WORKER_URL+"/email/verify";
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+const $=id=>document.getElementById(id);
 
-const $ = id => document.getElementById(id);
+let isAdmin=false;
+let currentUser=null;
+let authFlowBusy=false;
+let allowSessionDisplay=false;
+let pendingOtp=null;
 
-let isAdmin = false;
-let currentUser = null;
-let authFlowBusy = false;
+function message(text){$("loginMessage").textContent=text;}
 
-/* No mostrar una sesión hasta que el usuario
-   elija expresamente un método de acceso. */
-
-let allowSessionDisplay = false;
-
-function message(text) {
-  $("loginMessage").textContent = text;
-}
-
-function showLogin(text = "") {
-
+function showLogin(text=""){
   $("loginScreen").classList.remove("hidden");
   $("appScreen").classList.add("hidden");
   $("bottomNav").classList.add("hidden");
-
   $("profileOverlay").classList.remove("active");
   $("profileAdminOption").classList.add("hidden");
-
   message(text);
 }
 
-function showAccessOptions() {
+function showAccessOptions(){
   $("accessOptions").classList.remove("hidden");
   $("emailPanel").classList.add("hidden");
+  $("credentialsPanel").classList.remove("hidden");
+  $("otpPanel").classList.add("hidden");
+  $("otpCode").value="";
+  pendingOtp=null;
   message("");
 }
 
-$("emailAccessBtn").addEventListener("click", () => {
+$("emailAccessBtn").addEventListener("click",()=>{
   $("accessOptions").classList.add("hidden");
   $("emailPanel").classList.remove("hidden");
+  $("credentialsPanel").classList.remove("hidden");
+  $("otpPanel").classList.add("hidden");
   message("");
 });
 
-$("backEmail").addEventListener("click", showAccessOptions);
+$("backEmail").addEventListener("click",showAccessOptions);
 
-/* ACTUALIZAR ESTADO DE FOTO */
-
-function updateProfilePhotoUI(photo) {
-
-  const avatar = $("headerAvatar");
-  const indicator = $("headerAddPhoto");
-  const removeButton = $("removeProfilePhoto");
-
-  if (photo) {
-
+function updateProfilePhotoUI(photo){
+  const avatar=$("headerAvatar");
+  const indicator=$("headerAddPhoto");
+  const removeButton=$("removeProfilePhoto");
+  if(photo){
     avatar.classList.add("has-photo");
-
     indicator.classList.add("hidden");
-
     removeButton.classList.remove("hidden");
-
-    $("profilePhotoPreview").src = photo;
-
+    $("profilePhotoPreview").src=photo;
     $("profilePhotoPreview").classList.remove("hidden");
-
     $("profilePhotoEmoji").classList.add("hidden");
-
-    $("headerAvatarIcon").innerHTML =
-      `<img src="${photo}" alt="Foto de perfil">`;
-
-  } else {
-
+    const img=document.createElement("img");
+    img.src=photo;
+    img.alt="Foto de perfil";
+    $("headerAvatarIcon").replaceChildren(img);
+  }else{
     avatar.classList.remove("has-photo");
-
     indicator.classList.remove("hidden");
-
     removeButton.classList.add("hidden");
-
     $("profilePhotoPreview").removeAttribute("src");
-
     $("profilePhotoPreview").classList.add("hidden");
-
     $("profilePhotoEmoji").classList.remove("hidden");
-
-    $("headerAvatarIcon").textContent = "👤";
-
+    $("headerAvatarIcon").textContent="👤";
   }
-
 }
 
-/* QUITAR FOTO */
-
-window.removeProfilePhoto = function() {
-
-  try {
-
+window.removeProfilePhoto=function(){
+  try{
     localStorage.removeItem("rusdpay_profile_photo");
-
     updateProfilePhotoUI(null);
-
-    $("profilePhotoInput").value = "";
-
-  } catch (error) {
-
+    $("profilePhotoInput").value="";
+  }catch(error){
     console.error(error);
-
     alert("No se pudo quitar la foto.");
-
   }
-
 };
 
-/* MOSTRAR USUARIO AUTENTICADO */
-
-async function showAuthenticatedUser(user) {
-
-  currentUser = user;
-  isAdmin = false;
-
+async function showAuthenticatedUser(user){
+  currentUser=user;
+  isAdmin=false;
   $("loginScreen").classList.add("hidden");
   $("appScreen").classList.remove("hidden");
   $("bottomNav").classList.remove("hidden");
-
-  $("userEmail").textContent =
-    user.email || "Usuario de Telegram";
-
-  const displayName = user.email || "Usuario de Telegram";
-
-  $("profileUserName").textContent = displayName;
-
-  /* RESTAURAR FOTO SIN SOBRESCRIBIRLA */
-
-  updateProfilePhotoUI(
-    localStorage.getItem("rusdpay_profile_photo")
-  );
-
+  $("userEmail").textContent=user.email||"Usuario de Telegram";
+  $("profileUserName").textContent=user.email||"Usuario de Telegram";
+  updateProfilePhotoUI(localStorage.getItem("rusdpay_profile_photo"));
   showSection("home");
-
-  try {
-
-    const adminSnap = await getDoc(
-      doc(db, "admins", user.uid)
-    );
-
-    isAdmin = adminSnap.exists() &&
-      adminSnap.data().role === "admin";
-
-    if (isAdmin) {
-
+  try{
+    const adminSnap=await getDoc(doc(db,"admins",user.uid));
+    isAdmin=adminSnap.exists()&&adminSnap.data().role==="admin";
+    if(isAdmin){
       $("profileAdminOption").classList.remove("hidden");
-
       await loadSettings();
-
-    } else {
-
+    }else{
       $("profileAdminOption").classList.add("hidden");
-
     }
-
-  } catch (error) {
-
-    console.error("Error comprobando administrador:", error);
-
+  }catch(error){
+    console.error("Error comprobando administrador:",error);
     $("profileAdminOption").classList.add("hidden");
-
   }
-
 }
 
-/* ACCESO TELEGRAM MINI APP */
+async function workerPost(endpoint,data){
+  const response=await fetch(endpoint,{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify(data)
+  });
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok){
+    throw new Error(result.error||"No se pudo completar la solicitud.");
+  }
+  return result;
+}
 
-async function loginWithTelegramMiniApp() {
+/* INICIAR SOLICITUD OTP */
+async function startEmailOtp(purpose){
+  if(authFlowBusy)return;
+  const email=$("email").value.trim().toLowerCase();
+  const password=$("password").value;
 
-  const tg = window.Telegram?.WebApp;
+  if(!email||!$("email").checkValidity()){
+    message("Introduce un correo electrónico válido.");
+    $("email").focus();
+    return;
+  }
+  if(password.length<6){
+    message("La contraseña debe tener al menos 6 caracteres.");
+    $("password").focus();
+    return;
+  }
 
-  if (!tg || !tg.initData) {
+  authFlowBusy=true;
+  const button=purpose==="login"
+    ?$("loginForm").querySelector('button[type="submit"]')
+    :$("registerBtn");
+  button.disabled=true;
+  message("Comprobando tus datos y enviando el código...");
+
+  try{
+    const endpoint=purpose==="login"?EMAIL_START_LOGIN:EMAIL_START_REGISTER;
+    const result=await workerPost(endpoint,{email,password});
+    pendingOtp={purpose,challengeId:result.challengeId,email};
+    $("credentialsPanel").classList.add("hidden");
+    $("otpPanel").classList.remove("hidden");
+    $("otpDescription").textContent=
+      "Hemos enviado un código de 5 dígitos a "+email+". El código caduca en 10 minutos.";
+    $("otpCode").value="";
+    message(result.message||"Código enviado. Revisa tu correo.");
+    $("otpCode").focus();
+  }catch(error){
+    console.error(error);
+    message(error.message||"No se pudo enviar el código.");
+  }finally{
+    authFlowBusy=false;
+    button.disabled=false;
+  }
+}
+
+/* INICIO DE SESIÓN: PRIMERO CONTRASEÑA, DESPUÉS OTP */
+$("loginForm").addEventListener("submit",event=>{
+  event.preventDefault();
+  startEmailOtp("login");
+});
+
+/* REGISTRO: NO CREA CUENTA HASTA VERIFICAR EL OTP */
+$("registerBtn").addEventListener("click",()=>{
+  startEmailOtp("register");
+});
+
+/* VERIFICAR OTP Y RECIBIR TOKEN FIREBASE */
+$("verifyOtpBtn").addEventListener("click",async()=>{
+  if(authFlowBusy)return;
+  if(!pendingOtp){
+    message("No hay una solicitud pendiente. Vuelve a empezar.");
+    return;
+  }
+
+  const code=$("otpCode").value.trim();
+  if(!/^\d{5}$/.test(code)){
+    message("Introduce el código completo de 5 dígitos.");
+    $("otpCode").focus();
+    return;
+  }
+
+  authFlowBusy=true;
+  $("verifyOtpBtn").disabled=true;
+  message("Verificando tu código...");
+
+  try{
+    const payload={
+      challengeId:pendingOtp.challengeId,
+      code
+    };
+
+    // El Worker necesita estos datos para crear la cuenta
+    // después de verificar el código de registro.
+    if(pendingOtp.purpose==="register"){
+      payload.email=pendingOtp.email;
+      payload.password=$("password").value;
+    }
+
+    const result=await workerPost(EMAIL_VERIFY,payload);
+    if(!result.token)throw new Error("El servidor no devolvió el acceso seguro.");
+
+    pendingOtp=null;
+    const loginResult=await signInWithCustomToken(auth,result.token);
+    allowSessionDisplay=true;
+    await showAuthenticatedUser(loginResult.user);
+    message("");
+  }catch(error){
+    console.error(error);
+    message(error.message||"No se pudo verificar el código.");
+  }finally{
+    authFlowBusy=false;
+    $("verifyOtpBtn").disabled=false;
+  }
+});
+
+$("otpCode").addEventListener("input",()=>{
+  $("otpCode").value=$("otpCode").value.replace(/\D/g,"").slice(0,5);
+});
+
+$("cancelOtpBtn").addEventListener("click",()=>{
+  pendingOtp=null;
+  $("otpPanel").classList.add("hidden");
+  $("credentialsPanel").classList.remove("hidden");
+  $("otpCode").value="";
+  message("Solicitud cancelada. Puedes volver a intentarlo.");
+});
+
+/* TELEGRAM MINI APP */
+async function loginWithTelegramMiniApp(){
+  const tg=window.Telegram?.WebApp;
+  if(!tg||!tg.initData){
     message("Abre RUSDPAY desde Telegram para utilizar este acceso.");
     return false;
   }
-
-  if (authFlowBusy) return true;
-
-  authFlowBusy = true;
-
+  if(authFlowBusy)return true;
+  authFlowBusy=true;
   tg.ready();
-
   showLogin("Verificando tu cuenta de Telegram...");
-
-  try {
-
-    const response = await fetch(
-      TELEGRAM_MINIAPP_ENDPOINT,
-      {
-        method:"POST",
-        headers:{
-          "Content-Type":"application/json"
-        },
-        body:JSON.stringify({
-          initData:tg.initData
-        })
-      }
-    );
-
-    const data = await response.json();
-
-    if (!response.ok || !data.token) {
-      throw new Error(
-        data.error || "No se pudo verificar Telegram"
-      );
-    }
-
-    const result = await signInWithCustomToken(
-      auth,
-      data.token
-    );
-
-    allowSessionDisplay = true;
-
+  try{
+    const data=await workerPost(TELEGRAM_MINIAPP_ENDPOINT,{initData:tg.initData});
+    if(!data.token)throw new Error(data.error||"No se pudo verificar Telegram.");
+    const result=await signInWithCustomToken(auth,data.token);
+    allowSessionDisplay=true;
     await showAuthenticatedUser(result.user);
-
     return true;
-
-  } catch (error) {
-
+  }catch(error){
     console.error("Error Telegram Mini App:",error);
-
-    allowSessionDisplay = false;
-
-    showLogin(
-      "No se pudo verificar Telegram. Inténtalo nuevamente."
-    );
-
+    allowSessionDisplay=false;
+    showLogin(error.message||"No se pudo verificar Telegram.");
     return false;
-
-  } finally {
-
-    authFlowBusy = false;
-
+  }finally{
+    authFlowBusy=false;
   }
-
 }
 
-/* BOTÓN TELEGRAM */
-
-$("telegramAccessBtn").addEventListener("click",async () => {
-
-  const tg = window.Telegram?.WebApp;
-
-  if (tg && tg.initData) {
-
+$("telegramAccessBtn").addEventListener("click",async()=>{
+  const tg=window.Telegram?.WebApp;
+  if(tg&&tg.initData){
     await loginWithTelegramMiniApp();
-
     return;
-
   }
-
   message("Conectando con Telegram...");
-
-  window.location.assign(
-    "https://rusdpay-auth.eliezerap1998.workers.dev/login"
-  );
-
+  window.location.assign(WORKER_URL+"/login");
 });
 
 /* RETORNO OAUTH TELEGRAM */
+async function processTelegramLogin(){
+  const params=new URLSearchParams(window.location.hash.slice(1));
+  const token=params.get("telegram_custom_token");
+  if(!token)return false;
 
-async function processTelegramLogin() {
-
-  const params = new URLSearchParams(
-    window.location.hash.slice(1)
-  );
-
-  const token = params.get("telegram_custom_token");
-
-  if (!token) return false;
-
-  history.replaceState(
-    null,
-    "",
-    window.location.pathname + window.location.search
-  );
-
-  authFlowBusy = true;
-
+  history.replaceState(null,"",window.location.pathname+window.location.search);
+  authFlowBusy=true;
   showLogin("Verificando tu cuenta de Telegram...");
-
-  try {
-
-    const result = await signInWithCustomToken(
-      auth,
-      token
-    );
-
-    allowSessionDisplay = true;
-
+  try{
+    const result=await signInWithCustomToken(auth,token);
+    allowSessionDisplay=true;
     await showAuthenticatedUser(result.user);
-
     return true;
-
-  } catch (error) {
-
+  }catch(error){
     console.error("Error de acceso Telegram:",error);
-
-    allowSessionDisplay = false;
-
-    showLogin(
-      "No se pudo validar tu acceso con Telegram."
-    );
-
+    allowSessionDisplay=false;
+    showLogin("No se pudo validar tu acceso con Telegram.");
     return false;
-
-  } finally {
-
-    authFlowBusy = false;
-
+  }finally{
+    authFlowBusy=false;
   }
-
 }
 
-/* INICIO DE SESIÓN POR CORREO */
-
-$("loginForm").addEventListener("submit",async event => {
-
-  event.preventDefault();
-
-  if (authFlowBusy) return;
-
-  authFlowBusy = true;
-
-  message("Comprobando tu cuenta...");
-
-  try {
-
-    const result = await signInWithEmailAndPassword(
-      auth,
-      $("email").value.trim(),
-      $("password").value
-    );
-
-    if (!result.user.emailVerified) {
-
-      try {
-
-        await sendEmailVerification(result.user);
-
-        await signOut(auth);
-
-        allowSessionDisplay = false;
-
-        message(
-          "Tu correo todavía no está verificado. Revisa tu bandeja de entrada y spam."
-        );
-
-      } catch (error) {
-
-        console.error(error);
-
-        await signOut(auth);
-
-        allowSessionDisplay = false;
-
-        message(
-          "No pudimos enviar el correo de verificación."
-        );
-
-      }
-
-      return;
-
-    }
-
-    allowSessionDisplay = true;
-
-    await showAuthenticatedUser(result.user);
-
-  } catch (error) {
-
-    console.error(error);
-
-    allowSessionDisplay = false;
-
-    message(
-      "No se pudo iniciar sesión. Revisa tu correo y contraseña."
-    );
-
-  } finally {
-
-    authFlowBusy = false;
-
-  }
-
-});
-
-/* REGISTRO */
-
-$("registerBtn").addEventListener("click",async () => {
-
-  const email = $("email").value.trim();
-  const password = $("password").value;
-
-  if (!email || password.length < 6) {
-
-    message(
-      "Introduce un correo y una contraseña de al menos 6 caracteres."
-    );
-
-    return;
-
-  }
-
-  if (authFlowBusy) return;
-
-  authFlowBusy = true;
-
-  message("Creando tu cuenta...");
-
-  try {
-
-    const result = await createUserWithEmailAndPassword(
-      auth,
-      email,
-      password
-    );
-
-    await sendEmailVerification(result.user);
-
-    await signOut(auth);
-
-    allowSessionDisplay = false;
-
-    message(
-      "¡Cuenta creada! Revisa tu correo y verifica la cuenta antes de entrar."
-    );
-
-  } catch (error) {
-
-    console.error(error);
-
-    message(
-      "No se pudo completar el registro. Comprueba el correo o intenta iniciar sesión."
-    );
-
-  } finally {
-
-    authFlowBusy = false;
-
-  }
-
-});
-
 /* CERRAR SESIÓN */
-
-window.logoutUser = async function() {
-
-  if (!currentUser) return;
-
-  allowSessionDisplay = false;
-
+window.logoutUser=async function(){
+  if(!currentUser)return;
+  allowSessionDisplay=false;
   closeProfile();
-
-  try {
-
+  try{
     await signOut(auth);
-
-    currentUser = null;
-    isAdmin = false;
-
+    currentUser=null;
+    isAdmin=false;
     showAccessOptions();
-
     showLogin("Sesión cerrada correctamente.");
-
-  } catch (error) {
-
+  }catch(error){
     console.error(error);
-
     alert("No se pudo cerrar la sesión. Inténtalo nuevamente.");
-
   }
-
 };
 
 /* NAVEGACIÓN */
-
-window.showSection = function(id) {
-
-  if (id === "admin" && !isAdmin) return;
-
-  const section = $(id);
-
-  if (!section) return;
-
-  document.querySelectorAll(".section").forEach(item => {
-    item.classList.remove("active");
-  });
-
+window.showSection=function(id){
+  if(id==="admin"&&!isAdmin)return;
+  const section=$(id);
+  if(!section)return;
+  document.querySelectorAll(".section").forEach(item=>item.classList.remove("active"));
   section.classList.add("active");
-
-  document.querySelectorAll(".bottom-nav button[data-section]").forEach(button => {
-
-    button.classList.toggle(
-      "active",
-      button.dataset.section === id
-    );
-
+  document.querySelectorAll(".bottom-nav button[data-section]").forEach(button=>{
+    button.classList.toggle("active",button.dataset.section===id);
   });
-
   closeProfile();
-
-  window.scrollTo({
-    top:0,
-    behavior:"smooth"
-  });
-
+  window.scrollTo({top:0,behavior:"smooth"});
 };
 
-/* MENÚ PERFIL */
-
-window.openProfile = function() {
-
-  if (!currentUser) return;
-
+/* PERFIL */
+window.openProfile=function(){
+  if(!currentUser)return;
   $("profileOverlay").classList.add("active");
-
 };
-
-window.closeProfile = function() {
-
+window.closeProfile=function(){
   $("profileOverlay").classList.remove("active");
-
+};
+window.handleProfileBackdrop=function(event){
+  if(event.target===$("profileOverlay"))closeProfile();
 };
 
-window.handleProfileBackdrop = function(event) {
-
-  if (event.target === $("profileOverlay")) {
-    closeProfile();
-  }
-
-};
-
-/* OPCIONES VISUALES PENDIENTES */
-
-window.profileOption = function(option) {
-
-  const pendingOptions = [
-    "Tema",
-    "Fuente",
-    "Idioma",
-    "Datos personales",
-    "Verificar celular",
-    "Verificar Telegram",
-    "GOLD / Suscripción GOLD",
-    "Invitar amigos",
-    "Cambiar contraseña",
-    "Face ID / Touch ID",
-    "Passkeys",
-    "Bloqueo de app",
-    "Verificación de identidad",
-    "Eliminar cuenta",
-    "Envío de notificaciones",
-    "Métodos de pago",
-    "Contactos"
+window.profileOption=function(option){
+  const pendingOptions=[
+    "Tema","Fuente","Idioma","Datos personales","Verificar celular",
+    "Verificar Telegram","GOLD / Suscripción GOLD","Invitar amigos",
+    "Cambiar contraseña","Face ID / Touch ID","Passkeys","Bloqueo de app",
+    "Verificación de identidad","Eliminar cuenta","Envío de notificaciones",
+    "Métodos de pago","Contactos"
   ];
-
-  if (!pendingOptions.includes(option)) return;
-
-  alert(
-    option +
-    "\n\nEsta sección está preparada visualmente, pero todavía no está conectada a su función."
-  );
-
+  if(!pendingOptions.includes(option))return;
+  alert(option+"\n\nEsta sección está preparada visualmente, pero todavía no está conectada a su función.");
 };
 
-/* ENTRADA AL PANEL ADMINISTRADOR */
-
-window.openAdminFromProfile = function() {
-
-  if (!isAdmin) return;
-
+window.openAdminFromProfile=function(){
+  if(!isAdmin)return;
   closeProfile();
-
   showSection("admin");
-
 };
 
-/* ACCIONES DE DEMOSTRACIÓN */
-
-window.demo = function() {
-
-  alert(
-    "Función de demostración. Todavía no procesa dinero real."
-  );
-
+/* DEMOSTRACIÓN */
+window.demo=function(){
+  alert("Función de demostración. Todavía no procesa dinero real.");
+};
+window.showWithdraw=function(){
+  alert("Extraer: función pendiente de conexión.");
+};
+window.showDeposit=function(){
+  alert("Depositar: función pendiente de conexión.");
 };
 
-window.showWithdraw = function() {
-
-  alert(
-    "Extraer: función pendiente de conexión."
-  );
-
-};
-
-window.showDeposit = function() {
-
-  alert(
-    "Depositar: función pendiente de conexión."
-  );
-
-};
-
-/* CÁLCULO ORIENTATIVO */
-
-window.calculate = function() {
-
-  const amount = Number($("amount").value);
-
-  const from = $("fromCurrency").value;
-
-  const to = $("toCurrency").value;
-
-  if (!amount || amount <= 0) {
-
-    $("calculationResult").textContent =
-      "Introduce una cantidad válida.";
-
+window.calculate=function(){
+  const amount=Number($("amount").value);
+  const from=$("fromCurrency").value;
+  const to=$("toCurrency").value;
+  if(!amount||amount<=0){
+    $("calculationResult").textContent="Introduce una cantidad válida.";
     return;
-
   }
-
-  $("calculationResult").textContent =
-    "Solicitud de cálculo: " +
-    amount + " " + from +
-    " → " + to +
+  $("calculationResult").textContent=
+    "Solicitud de cálculo: "+amount+" "+from+" → "+to+
     ". Consulta las tasas configuradas por administración.";
-
 };
 
-/* AJUSTES ADMINISTRATIVOS */
-
-async function loadSettings() {
-
-  try {
-
-    const snap = await getDoc(
-      doc(db,"settings","exchange")
-    );
-
-    if (!snap.exists()) return;
-
-    const data = snap.data();
-
-    $("rateUSD").value = data.rateUSD ?? "";
-    $("rateRUB").value = data.rateRUB ?? "";
-    $("rateUSDT").value = data.rateUSDT ?? "";
-    $("rateCUP").value = data.rateCUP ?? "";
-    $("rateBRL").value = data.rateBRL ?? "";
-
-    $("commission").value = data.commission ?? "";
-
-    $("p2pMin").value = data.p2pMin ?? "";
-    $("p2pMax").value = data.p2pMax ?? "";
-
-  } catch (error) {
-
+/* ADMINISTRACIÓN */
+async function loadSettings(){
+  try{
+    const snap=await getDoc(doc(db,"settings","exchange"));
+    if(!snap.exists())return;
+    const data=snap.data();
+    $("rateUSD").value=data.rateUSD??"";
+    $("rateRUB").value=data.rateRUB??"";
+    $("rateUSDT").value=data.rateUSDT??"";
+    $("rateCUP").value=data.rateCUP??"";
+    $("rateBRL").value=data.rateBRL??"";
+    $("commission").value=data.commission??"";
+    $("p2pMin").value=data.p2pMin??"";
+    $("p2pMax").value=data.p2pMax??"";
+  }catch(error){
     console.error(error);
-
-    $("adminMessage").textContent =
-      "No se pudieron cargar los ajustes.";
-
+    $("adminMessage").textContent="No se pudieron cargar los ajustes.";
   }
-
 }
 
-/* GUARDAR AJUSTES */
-
-async function saveSettings(fields) {
-
-  if (!isAdmin || !currentUser) {
-
-    $("adminMessage").textContent =
-      "Acceso de administrador requerido.";
-
+async function saveSettings(fields){
+  if(!isAdmin||!currentUser){
+    $("adminMessage").textContent="Acceso de administrador requerido.";
     return;
-
   }
-
-  const data = {};
-
-  for (const [key,id] of Object.entries(fields)) {
-
-    const value = $(id).value;
-
-    if (
-      value === "" ||
-      !Number.isFinite(Number(value))
-    ) {
-
-      $("adminMessage").textContent =
-        "Revisa los valores introducidos.";
-
+  const data={};
+  for(const [key,id] of Object.entries(fields)){
+    const value=$(id).value;
+    if(value===""||!Number.isFinite(Number(value))){
+      $("adminMessage").textContent="Revisa los valores introducidos.";
       return;
-
     }
-
-    data[key] = Number(value);
-
+    data[key]=Number(value);
   }
-
-  try {
-
-    await setDoc(
-      doc(db,"settings","exchange"),
-      data,
-      {merge:true}
-    );
-
-    $("adminMessage").textContent =
-      "Configuración guardada correctamente.";
-
-  } catch (error) {
-
+  try{
+    await setDoc(doc(db,"settings","exchange"),data,{merge:true});
+    $("adminMessage").textContent="Configuración guardada correctamente.";
+  }catch(error){
     console.error(error);
-
-    $("adminMessage").textContent =
-      "No se pudo guardar. Revisa Firebase.";
-
+    $("adminMessage").textContent="No se pudo guardar. Revisa Firebase.";
   }
-
 }
 
-$("saveRates").addEventListener("click",() => {
-
-  saveSettings({
-    rateUSD:"rateUSD",
-    rateRUB:"rateRUB",
-    rateUSDT:"rateUSDT",
-    rateCUP:"rateCUP",
-    rateBRL:"rateBRL"
-  });
-
-});
-
-$("saveCommission").addEventListener("click",() => {
-
-  saveSettings({
-    commission:"commission"
-  });
-
-});
-
-$("saveLimits").addEventListener("click",() => {
-
-  saveSettings({
-    p2pMin:"p2pMin",
-    p2pMax:"p2pMax"
-  });
-
-});
+$("saveRates").addEventListener("click",()=>saveSettings({
+  rateUSD:"rateUSD",rateRUB:"rateRUB",rateUSDT:"rateUSDT",
+  rateCUP:"rateCUP",rateBRL:"rateBRL"
+}));
+$("saveCommission").addEventListener("click",()=>saveSettings({commission:"commission"}));
+$("saveLimits").addEventListener("click",()=>saveSettings({p2pMin:"p2pMin",p2pMax:"p2pMax"}));
 
 /* FOTO DE PERFIL */
-
-$("profilePhotoInput").addEventListener("change", event => {
-
-  const file = event.target.files[0];
-
-  if (!file) return;
-
-  if (!file.type.startsWith("image/")) {
+$("profilePhotoInput").addEventListener("change",event=>{
+  const file=event.target.files[0];
+  if(!file)return;
+  if(!file.type.startsWith("image/")){
     alert("Selecciona una imagen válida.");
-    event.target.value = "";
+    event.target.value="";
     return;
   }
-
-  const reader = new FileReader();
-
-  reader.onload = function() {
-
-    const imageData = reader.result;
-
-    try {
-
-      localStorage.setItem(
-        "rusdpay_profile_photo",
-        imageData
-      );
-
+  const reader=new FileReader();
+  reader.onload=function(){
+    const imageData=reader.result;
+    try{
+      localStorage.setItem("rusdpay_profile_photo",imageData);
       updateProfilePhotoUI(imageData);
-
-    } catch (error) {
-
+    }catch(error){
       console.error(error);
-
       alert("La imagen es demasiado grande. Prueba con una fotografía más pequeña.");
-
     }
-
   };
-
-  reader.onerror = function() {
-    alert("No se pudo leer la imagen.");
-  };
-
+  reader.onerror=function(){alert("No se pudo leer la imagen.");};
   reader.readAsDataURL(file);
-
 });
 
-/* RESTAURAR FOTO GUARDADA */
+updateProfilePhotoUI(localStorage.getItem("rusdpay_profile_photo"));
 
-const savedProfilePhoto =
-  localStorage.getItem("rusdpay_profile_photo");
-
-updateProfilePhotoUI(savedProfilePhoto);
-
-/* PROCESAR RETORNO OAUTH */
-
+/* PROCESAR RETORNO TELEGRAM */
 await processTelegramLogin();
 
-/* ESTADO DE AUTENTICACIÓN FIREBASE */
+/* ESTADO FIREBASE */
+onAuthStateChanged(auth,async user=>{
+  if(authFlowBusy)return;
 
-onAuthStateChanged(auth,async user => {
-
-  if (authFlowBusy) return;
-
-  if (!user) {
-
-    currentUser = null;
-    isAdmin = false;
-
+  if(!user){
+    currentUser=null;
+    isAdmin=false;
     showLogin();
-
     return;
-
   }
 
-  if (!allowSessionDisplay) {
-
-    currentUser = null;
-    isAdmin = false;
-
+  if(!allowSessionDisplay){
+    currentUser=null;
+    isAdmin=false;
     showLogin();
-
     return;
-
   }
 
-  const providers = user.providerData.map(
-    provider => provider.providerId
-  );
+  try{
+    // La sesión de correo debe llevar la marca OTP emitida
+    // por el Worker. Telegram conserva su proveedor propio.
+    const tokenInfo=await user.getIdTokenResult();
+    const provider=tokenInfo.claims.provider;
 
-  const usesEmailPassword =
-    providers.includes("password");
-
-  if (usesEmailPassword && !user.emailVerified) {
-
-    try {
-
-      await sendEmailVerification(user);
-
-    } catch (error) {
-
-      console.error(error);
-
+    if(provider==="email"&&tokenInfo.claims.otp_verified!==true){
+      allowSessionDisplay=false;
+      await signOut(auth);
+      showLogin("Debes verificar el código de seguridad de tu correo.");
+      return;
     }
 
-    allowSessionDisplay = false;
-
+    await showAuthenticatedUser(user);
+  }catch(error){
+    console.error("No se pudo comprobar la sesión:",error);
+    allowSessionDisplay=false;
     await signOut(auth);
-
-    showLogin(
-      "Debes verificar tu correo electrónico antes de entrar."
-    );
-
-    return;
-
+    showLogin("No se pudo comprobar tu sesión. Inicia sesión nuevamente.");
   }
-
-  await showAuthenticatedUser(user);
-
 });
-
 </script>
-
 </body>
 </html>
