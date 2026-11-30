@@ -292,21 +292,56 @@ footer {
   transform:scale(.97);
 }
 
-/* AVATAR */
+/* ACCESO PERFIL SUPERIOR */
+
+.profile-container {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+}
 
 .profile-avatar {
-  width:43px;
-  height:43px;
-  min-width:43px;
-  border-radius:50%;
-  background:linear-gradient(135deg,#1677ff,#36b9ff);
+  width:auto!important;
+  height:auto!important;
+  min-width:0!important;
+  min-height:0!important;
+  border-radius:0!important;
+  background:transparent!important;
   color:white;
   display:flex;
   align-items:center;
   justify-content:center;
-  font-size:21px;
-  border:2px solid rgba(255,255,255,.2);
+  font-size:25px;
+  border:none!important;
+  box-shadow:none!important;
+  padding:0!important;
+  margin:0;
+  line-height:1;
+  cursor:pointer;
+}
+
+.profile-avatar:active {
+  transform:scale(.92);
+  background:transparent!important;
+}
+
+.profile-avatar span {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.profile-label {
+  display:block;
+  color:#91a7c3;
+  font-size:12px;
+  font-weight:normal;
+  text-align:center;
+  margin:0;
   padding:0;
+  pointer-events:none;
 }
 
 /* BARRA INFERIOR */
@@ -641,14 +676,21 @@ footer {
       <div id="userEmail" class="muted"></div>
     </div>
 
-    <button
-  id="headerAvatar"
-  class="profile-avatar"
-  onclick="openProfile()"
-  aria-label="Abrir perfil">
-  <span>👤</span>
-  <small>Perfil</small>
-</button>
+    <!-- PERFIL: ICONO SIN CUADRADO Y TEXTO DEBAJO -->
+
+    <div class="profile-container">
+
+      <button
+        id="headerAvatar"
+        class="profile-avatar"
+        onclick="openProfile()"
+        aria-label="Abrir perfil">
+        <span id="headerAvatarIcon">👤</span>
+      </button>
+
+      <small class="profile-label">Perfil</small>
+
+    </div>
 
   </div>
 
@@ -879,7 +921,7 @@ footer {
     📜
     <small>Historial</small>
   </button>
-  
+
 </nav>
 
 <!-- MENÚ DE PERFIL -->
@@ -1068,7 +1110,7 @@ async function showAuthenticatedUser(user) {
 
   const initial = displayName.charAt(0).toUpperCase();
 
-  $("headerAvatar").textContent = initial || "👤";
+  $("headerAvatarIcon").textContent = initial || "👤";
 
   showSection("home");
 
