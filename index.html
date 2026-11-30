@@ -122,7 +122,7 @@ button:focus,button:focus-visible,button:active,.profile-content button:focus,.p
         <span class="access-icon telegram">
           <svg viewBox="0 0 24 24"><path d="M21.5 3.5 18.3 20c-.2 1.1-.9 1.3-1.8.8l-5-3.7-2.4 2.3c-.3.3-.6.6-1.2.6l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.3L5.5 13.4.6 11.9c-1.1-.3-1.1-1 .2-1.5L20 3c.9-.3 1.7.2 1.5.5Z"/></svg>
         </span>
-        <span class="access-info"><strong>Telegram</strong><small>Accede con tu cuenta de Telegram</small></span>
+        <span class="access-info"><strong>Telegram</strong><small>Autoriza el acceso con tu cuenta de Telegram</small></span>
         <span class="access-arrow">›</span>
       </button>
     </div>
@@ -337,7 +337,6 @@ const firebaseConfig={
 };
 
 const WORKER_URL="https://rusdpay-auth.eliezerap1998.workers.dev";
-const TELEGRAM_MINIAPP_ENDPOINT=WORKER_URL+"/telegram-miniapp";
 const EMAIL_START_LOGIN=WORKER_URL+"/email/start-login";
 const EMAIL_START_REGISTER=WORKER_URL+"/email/start-register";
 const EMAIL_VERIFY=WORKER_URL+"/email/verify";
@@ -470,6 +469,7 @@ async function showAuthenticatedUser(user,telegramProfile=null){
     $("userEmail").textContent=username
       ? "@"+username
       : "Cuenta de Telegram";
+
     $("profileUserName").textContent=fullName||"Usuario de Telegram";
 
     const profileDetails=[];
@@ -645,55 +645,11 @@ $("cancelOtpBtn").addEventListener("click",()=>{
   message("Solicitud cancelada. Puedes volver a intentarlo.");
 });
 
-/* TELEGRAM MINI APP */
-async function loginWithTelegramMiniApp(){
-  const tg=window.Telegram?.WebApp;
+/* TELEGRAM: ACCESO EXCLUSIVAMENTE MANUAL */
+$("telegramAccessBtn").addEventListener("click",()=>{
+  if(authFlowBusy)return;
 
-  if(!tg||!tg.initData){
-    message("Abre RUSDPAY desde Telegram para utilizar este acceso.");
-    return false;
-  }
-
-  if(authFlowBusy)return true;
-
-  authFlowBusy=true;
-  tg.ready();
-
-  try{
-    showLogin("Verificando tu cuenta de Telegram...");
-
-    const data=await workerPost(TELEGRAM_MINIAPP_ENDPOINT,{
-      initData:tg.initData
-    });
-
-    if(!data.token){
-      throw new Error(data.error||"No se pudo verificar Telegram.");
-    }
-
-    const result=await signInWithCustomToken(auth,data.token);
-
-    allowSessionDisplay=true;
-    await showAuthenticatedUser(result.user,data.profile||null);
-    return true;
-  }catch(error){
-    console.error("Error Telegram Mini App:",error);
-    allowSessionDisplay=false;
-    showLogin(error.message||"No se pudo verificar Telegram.");
-    return false;
-  }finally{
-    authFlowBusy=false;
-  }
-}
-
-$("telegramAccessBtn").addEventListener("click",async()=>{
-  const tg=window.Telegram?.WebApp;
-
-  if(tg&&tg.initData){
-    await loginWithTelegramMiniApp();
-    return;
-  }
-
-  message("Conectando con Telegram...");
+  message("Abriendo la autorización oficial de Telegram...");
   window.location.assign(WORKER_URL+"/login");
 });
 
@@ -926,16 +882,13 @@ $("profilePhotoInput").addEventListener("change",event=>{
 /* INICIALIZACIÓN */
 updateProfilePhotoUI(localStorage.getItem("rusdpay_profile_photo"));
 
-/* PRIMERO PROCESAR EL RETORNO OAUTH; DESPUÉS MINI APP AUTOMÁTICA */
-const oauthProcessed=await processTelegramLogin();
-
-if(!oauthProcessed){
-  const telegramWebApp=window.Telegram?.WebApp;
-
-  if(telegramWebApp&&telegramWebApp.initData){
-    await loginWithTelegramMiniApp();
-  }
-}
+/*
+  IMPORTANTE:
+  Solo se procesa un retorno OAuth si Telegram ya ha devuelto
+  un token después de que el usuario haya pulsado el botón.
+  No se utiliza initData para iniciar sesión automáticamente.
+*/
+await processTelegramLogin();
 
 /* ESTADO FIREBASE */
 onAuthStateChanged(auth,async user=>{
