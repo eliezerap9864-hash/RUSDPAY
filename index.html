@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -303,34 +302,43 @@ footer {
 }
 
 .profile-avatar {
-  width:auto!important;
-  height:auto!important;
-  min-width:0!important;
-  min-height:0!important;
-  border-radius:0!important;
-  background:transparent!important;
+  width:46px!important;
+  height:46px!important;
+  min-width:46px!important;
+  min-height:46px!important;
+  border-radius:50%!important;
+  background:linear-gradient(125deg,#0755c9,#138ef5)!important;
   color:white;
   display:flex;
   align-items:center;
   justify-content:center;
-  font-size:25px;
-  border:none!important;
+  font-size:22px;
+  border:2px solid rgba(255,255,255,.2)!important;
   box-shadow:none!important;
   padding:0!important;
   margin:0;
-  line-height:1;
+  overflow:hidden;
   cursor:pointer;
+}
+
+.profile-avatar img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:50%;
+  display:block;
+}
+
+.profile-avatar span {
+  width:100%;
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
 }
 
 .profile-avatar:active {
   transform:scale(.92);
-  background:transparent!important;
-}
-
-.profile-avatar span {
-  display:flex;
-  align-items:center;
-  justify-content:center;
 }
 
 .profile-label {
@@ -463,12 +471,31 @@ footer {
 .profile-user-icon {
   width:46px;
   height:46px;
+  min-width:46px;
+  min-height:46px;
   border-radius:50%;
   background:linear-gradient(135deg,#1677ff,#36b9ff);
   display:flex;
   align-items:center;
   justify-content:center;
   font-size:23px;
+  overflow:hidden;
+  cursor:pointer;
+}
+
+.profile-user-icon img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:50%;
+}
+
+.profile-user-icon span {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  height:100%;
 }
 
 .profile-user-info {
@@ -676,7 +703,7 @@ footer {
       <div id="userEmail" class="muted"></div>
     </div>
 
-    <!-- PERFIL: ICONO SIN CUADRADO Y TEXTO DEBAJO -->
+    <!-- PERFIL -->
 
     <div class="profile-container">
 
@@ -685,7 +712,9 @@ footer {
         class="profile-avatar"
         onclick="openProfile()"
         aria-label="Abrir perfil">
+
         <span id="headerAvatarIcon">👤</span>
+
       </button>
 
       <small class="profile-label">Perfil</small>
@@ -938,11 +967,31 @@ footer {
 
     <div class="profile-user">
 
-      <div class="profile-user-icon">👤</div>
+      <!-- AVATAR CON FOTO -->
+
+      <div class="profile-user-icon"
+           onclick="document.getElementById('profilePhotoInput').click()"
+           style="cursor:pointer;overflow:hidden">
+
+        <img id="profilePhotoPreview"
+             class="hidden"
+             style="width:100%;height:100%;object-fit:cover;border-radius:50%">
+
+        <span id="profilePhotoEmoji">👤</span>
+
+      </div>
+
+      <!-- SELECCIÓN DE FOTO -->
+
+      <input
+        type="file"
+        id="profilePhotoInput"
+        accept="image/*"
+        class="hidden">
 
       <div class="profile-user-info">
         <strong id="profileUserName">Mi cuenta</strong>
-        <small>Cuenta RUSDPAY</small>
+        <small>Cuenta RUSDPAY · Toca la foto para cambiarla</small>
       </div>
 
     </div>
@@ -1110,7 +1159,11 @@ async function showAuthenticatedUser(user) {
 
   const initial = displayName.charAt(0).toUpperCase();
 
-  $("headerAvatarIcon").textContent = initial || "👤";
+  /* NO SOBRESCRIBIR LA FOTO GUARDADA */
+
+  if (!localStorage.getItem("rusdpay_profile_photo")) {
+    $("headerAvatarIcon").textContent = initial || "👤";
+  }
 
   showSection("home");
 
@@ -1735,6 +1788,67 @@ $("saveLimits").addEventListener("click",() => {
 
 });
 
+/* FOTO DE PERFIL */
+
+$("profilePhotoInput").addEventListener("change", event => {
+
+  const file = event.target.files[0];
+
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    alert("Selecciona una imagen válida.");
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function() {
+
+    const imageData = reader.result;
+
+    $("profilePhotoPreview").src = imageData;
+    $("profilePhotoPreview").classList.remove("hidden");
+    $("profilePhotoEmoji").classList.add("hidden");
+
+    $("headerAvatarIcon").innerHTML =
+      `<img src="${imageData}" alt="Foto de perfil">`;
+
+    try {
+
+      localStorage.setItem(
+        "rusdpay_profile_photo",
+        imageData
+      );
+
+    } catch (error) {
+
+      alert("La imagen es demasiado grande. Prueba con una fotografía más pequeña.");
+
+    }
+
+  };
+
+  reader.readAsDataURL(file);
+
+});
+
+/* RESTAURAR FOTO GUARDADA */
+
+const savedProfilePhoto =
+  localStorage.getItem("rusdpay_profile_photo");
+
+if (savedProfilePhoto) {
+
+  $("profilePhotoPreview").src = savedProfilePhoto;
+  $("profilePhotoPreview").classList.remove("hidden");
+  $("profilePhotoEmoji").classList.add("hidden");
+
+  $("headerAvatarIcon").innerHTML =
+    `<img src="${savedProfilePhoto}" alt="Foto de perfil">`;
+
+}
+
 /* PROCESAR RETORNO OAUTH */
 
 await processTelegramLogin();
@@ -1805,4 +1919,4 @@ onAuthStateChanged(auth,async user => {
 </script>
 
 </body>
-</html>
+        </html>
