@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -302,6 +303,7 @@ footer {
 }
 
 .profile-avatar {
+  position:relative;
   width:46px!important;
   height:46px!important;
   min-width:46px!important;
@@ -319,6 +321,9 @@ footer {
   margin:0;
   overflow:hidden;
   cursor:pointer;
+  outline:none!important;
+  -webkit-tap-highlight-color:transparent;
+  appearance:none;
 }
 
 .profile-avatar img {
@@ -329,7 +334,7 @@ footer {
   display:block;
 }
 
-.profile-avatar span {
+.profile-avatar > #headerAvatarIcon {
   width:100%;
   height:100%;
   display:flex;
@@ -337,8 +342,51 @@ footer {
   justify-content:center;
 }
 
+.profile-avatar > #headerAvatarIcon img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:50%;
+}
+
+/* INDICADOR AGREGAR FOTO */
+
+.profile-add-indicator {
+  position:absolute;
+  right:-2px;
+  bottom:-2px;
+  width:19px!important;
+  height:19px!important;
+  min-width:19px!important;
+  min-height:19px!important;
+  border-radius:50%;
+  background:#36b9ff;
+  color:white;
+  border:2px solid #071426;
+  font-size:14px;
+  font-weight:bold;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  line-height:1;
+  padding:0;
+  z-index:2;
+  pointer-events:none;
+}
+
+.profile-avatar.has-photo .profile-add-indicator {
+  display:none;
+}
+
+.profile-avatar:focus,
+.profile-avatar:focus-visible,
 .profile-avatar:active {
-  transform:scale(.92);
+  outline:none!important;
+  box-shadow:none!important;
+}
+
+.profile-avatar:active {
+  transform:scale(.94);
 }
 
 .profile-label {
@@ -481,6 +529,10 @@ footer {
   font-size:23px;
   overflow:hidden;
   cursor:pointer;
+  outline:none!important;
+  box-shadow:none!important;
+  -webkit-tap-highlight-color:transparent;
+  appearance:none;
 }
 
 .profile-user-icon img {
@@ -496,6 +548,13 @@ footer {
   justify-content:center;
   width:100%;
   height:100%;
+}
+
+.profile-user-icon:focus,
+.profile-user-icon:focus-visible,
+.profile-user-icon:active {
+  outline:none!important;
+  box-shadow:none!important;
 }
 
 .profile-user-info {
@@ -549,6 +608,21 @@ footer {
   border-color:#36b9ff;
 }
 
+.profile-content .remove-photo-button {
+  background:#63232c;
+  border-color:#9c3542;
+  color:white;
+  justify-content:center;
+  font-size:13px;
+  min-height:40px;
+  margin-top:10px;
+}
+
+.profile-content .remove-photo-button:active {
+  background:#792b35;
+  border-color:#9c3542;
+}
+
 .profile-content .logout-button {
   margin-top:25px;
   justify-content:center;
@@ -560,6 +634,26 @@ footer {
 .profile-admin-button {
   background:#153d61!important;
   border-color:#2585c4!important;
+}
+
+/* QUITAR CONTORNO Y DESTELLO AL PULSAR */
+
+button,
+.profile-content button,
+.profile-header button,
+.profile-avatar,
+.profile-user-icon {
+  -webkit-tap-highlight-color:transparent;
+}
+
+button:focus,
+button:focus-visible,
+button:active,
+.profile-content button:focus,
+.profile-content button:focus-visible,
+.profile-content button:active {
+  outline:none!important;
+  box-shadow:none!important;
 }
 
 /* RESPONSIVE */
@@ -714,6 +808,9 @@ footer {
         aria-label="Abrir perfil">
 
         <span id="headerAvatarIcon">👤</span>
+
+        <span id="headerAddPhoto"
+              class="profile-add-indicator">+</span>
 
       </button>
 
@@ -971,10 +1068,13 @@ footer {
 
       <div class="profile-user-icon"
            onclick="document.getElementById('profilePhotoInput').click()"
-           style="cursor:pointer;overflow:hidden">
+           role="button"
+           tabindex="0"
+           aria-label="Cambiar foto de perfil">
 
         <img id="profilePhotoPreview"
              class="hidden"
+             alt="Foto de perfil"
              style="width:100%;height:100%;object-fit:cover;border-radius:50%">
 
         <span id="profilePhotoEmoji">👤</span>
@@ -997,6 +1097,16 @@ footer {
     </div>
 
     <div class="profile-content">
+
+      <!-- QUITAR FOTO -->
+
+      <button
+        id="removeProfilePhoto"
+        type="button"
+        class="remove-photo-button hidden"
+        onclick="removeProfilePhoto()">
+        🗑️ Quitar foto
+      </button>
 
       <h3>🎨 APARIENCIA</h3>
 
@@ -1139,6 +1249,73 @@ $("emailAccessBtn").addEventListener("click", () => {
 
 $("backEmail").addEventListener("click", showAccessOptions);
 
+/* ACTUALIZAR ESTADO DE FOTO */
+
+function updateProfilePhotoUI(photo) {
+
+  const avatar = $("headerAvatar");
+  const indicator = $("headerAddPhoto");
+  const removeButton = $("removeProfilePhoto");
+
+  if (photo) {
+
+    avatar.classList.add("has-photo");
+
+    indicator.classList.add("hidden");
+
+    removeButton.classList.remove("hidden");
+
+    $("profilePhotoPreview").src = photo;
+
+    $("profilePhotoPreview").classList.remove("hidden");
+
+    $("profilePhotoEmoji").classList.add("hidden");
+
+    $("headerAvatarIcon").innerHTML =
+      `<img src="${photo}" alt="Foto de perfil">`;
+
+  } else {
+
+    avatar.classList.remove("has-photo");
+
+    indicator.classList.remove("hidden");
+
+    removeButton.classList.add("hidden");
+
+    $("profilePhotoPreview").removeAttribute("src");
+
+    $("profilePhotoPreview").classList.add("hidden");
+
+    $("profilePhotoEmoji").classList.remove("hidden");
+
+    $("headerAvatarIcon").textContent = "👤";
+
+  }
+
+}
+
+/* QUITAR FOTO */
+
+window.removeProfilePhoto = function() {
+
+  try {
+
+    localStorage.removeItem("rusdpay_profile_photo");
+
+    updateProfilePhotoUI(null);
+
+    $("profilePhotoInput").value = "";
+
+  } catch (error) {
+
+    console.error(error);
+
+    alert("No se pudo quitar la foto.");
+
+  }
+
+};
+
 /* MOSTRAR USUARIO AUTENTICADO */
 
 async function showAuthenticatedUser(user) {
@@ -1157,13 +1334,11 @@ async function showAuthenticatedUser(user) {
 
   $("profileUserName").textContent = displayName;
 
-  const initial = displayName.charAt(0).toUpperCase();
+  /* RESTAURAR FOTO SIN SOBRESCRIBIRLA */
 
-  /* NO SOBRESCRIBIR LA FOTO GUARDADA */
-
-  if (!localStorage.getItem("rusdpay_profile_photo")) {
-    $("headerAvatarIcon").textContent = initial || "👤";
-  }
+  updateProfilePhotoUI(
+    localStorage.getItem("rusdpay_profile_photo")
+  );
 
   showSection("home");
 
@@ -1798,6 +1973,7 @@ $("profilePhotoInput").addEventListener("change", event => {
 
   if (!file.type.startsWith("image/")) {
     alert("Selecciona una imagen válida.");
+    event.target.value = "";
     return;
   }
 
@@ -1807,13 +1983,6 @@ $("profilePhotoInput").addEventListener("change", event => {
 
     const imageData = reader.result;
 
-    $("profilePhotoPreview").src = imageData;
-    $("profilePhotoPreview").classList.remove("hidden");
-    $("profilePhotoEmoji").classList.add("hidden");
-
-    $("headerAvatarIcon").innerHTML =
-      `<img src="${imageData}" alt="Foto de perfil">`;
-
     try {
 
       localStorage.setItem(
@@ -1821,12 +1990,20 @@ $("profilePhotoInput").addEventListener("change", event => {
         imageData
       );
 
+      updateProfilePhotoUI(imageData);
+
     } catch (error) {
+
+      console.error(error);
 
       alert("La imagen es demasiado grande. Prueba con una fotografía más pequeña.");
 
     }
 
+  };
+
+  reader.onerror = function() {
+    alert("No se pudo leer la imagen.");
   };
 
   reader.readAsDataURL(file);
@@ -1838,16 +2015,7 @@ $("profilePhotoInput").addEventListener("change", event => {
 const savedProfilePhoto =
   localStorage.getItem("rusdpay_profile_photo");
 
-if (savedProfilePhoto) {
-
-  $("profilePhotoPreview").src = savedProfilePhoto;
-  $("profilePhotoPreview").classList.remove("hidden");
-  $("profilePhotoEmoji").classList.add("hidden");
-
-  $("headerAvatarIcon").innerHTML =
-    `<img src="${savedProfilePhoto}" alt="Foto de perfil">`;
-
-}
+updateProfilePhotoUI(savedProfilePhoto);
 
 /* PROCESAR RETORNO OAUTH */
 
@@ -1919,4 +2087,4 @@ onAuthStateChanged(auth,async user => {
 </script>
 
 </body>
-        </html>
+</html>
