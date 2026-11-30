@@ -78,7 +78,7 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
 .profile-user-icon span{display:flex;align-items:center;justify-content:center;width:100%;height:100%}
 .profile-user-info{min-width:0;flex:1}
 .profile-user-info strong{display:block;font-size:15px;overflow-wrap:anywhere}
-.profile-user-info small{font-size:12px}
+.profile-user-info small{font-size:12px;display:block;margin-top:3px;overflow-wrap:anywhere}
 .profile-content{padding:10px 18px 25px;overflow-y:auto;max-height:calc(88vh - 135px);overscroll-behavior:contain}
 .profile-content h3{color:#36b9ff;font-size:13px;margin:22px 0 9px;letter-spacing:.5px}
 .profile-content>button{width:100%;min-height:49px;display:flex;align-items:center;text-align:left;padding:12px 14px;margin:6px 0;border:1px solid rgba(255,255,255,.07);border-radius:13px;background:#102640;color:#fff;font-size:15px;font-weight:500;transition:background .15s,border-color .15s}
@@ -163,7 +163,10 @@ button:focus,button:focus-visible,button:active,.profile-content button:focus,.p
 
 <div id="appScreen" class="hidden">
   <div class="topbar">
-    <div><strong>Hola, bienvenido</strong><div id="userEmail" class="muted"></div></div>
+    <div>
+      <strong id="greetingName">Hola, bienvenido</strong>
+      <div id="userEmail" class="muted"></div>
+    </div>
     <div class="profile-container">
       <button id="headerAvatar" class="profile-avatar" onclick="openProfile()" aria-label="Abrir perfil">
         <span id="headerAvatarIcon">👤</span>
@@ -268,20 +271,27 @@ button:focus,button:focus-visible,button:active,.profile-content button:focus,.p
         <span id="profilePhotoEmoji">👤</span>
       </div>
       <input type="file" id="profilePhotoInput" accept="image/*" class="hidden">
-      <div class="profile-user-info"><strong id="profileUserName">Mi cuenta</strong><small>Cuenta RUSDPAY · Toca la foto para cambiarla</small></div>
+      <div class="profile-user-info">
+        <strong id="profileUserName">Mi cuenta</strong>
+        <small id="profileUserMeta">Cuenta RUSDPAY · Toca la foto para cambiarla</small>
+      </div>
     </div>
+
     <div class="profile-content">
       <button id="removeProfilePhoto" type="button" class="remove-photo-button hidden" onclick="removeProfilePhoto()">🗑️ Quitar foto</button>
+
       <h3>🎨 APARIENCIA</h3>
       <button onclick="profileOption('Tema')">🌗 Tema</button>
       <button onclick="profileOption('Fuente')">🔤 Fuente</button>
       <button onclick="profileOption('Idioma')">🌍 Idioma</button>
+
       <h3>👤 PERFIL</h3>
       <button onclick="profileOption('Datos personales')">🪪 Datos personales</button>
       <button onclick="profileOption('Verificar celular')">📱 Verificar celular</button>
       <button onclick="profileOption('Verificar Telegram')">✈️ Verificar Telegram</button>
       <button onclick="profileOption('GOLD / Suscripción GOLD')">⭐ GOLD / Suscripción GOLD</button>
       <button onclick="profileOption('Invitar amigos')">🎁 Invitar amigos</button>
+
       <h3>🔐 SEGURIDAD</h3>
       <button onclick="profileOption('Cambiar contraseña')">🔑 Cambiar contraseña</button>
       <button onclick="profileOption('Face ID / Touch ID')">🧬 Face ID / Touch ID</button>
@@ -289,15 +299,19 @@ button:focus,button:focus-visible,button:active,.profile-content button:focus,.p
       <button onclick="profileOption('Bloqueo de app')">🔒 Bloqueo de app</button>
       <button onclick="profileOption('Verificación de identidad')">🛡️ Verificación de identidad</button>
       <button onclick="profileOption('Eliminar cuenta')">🗑️ Eliminar cuenta</button>
+
       <h3>🔔 NOTIFICACIONES</h3>
       <button onclick="profileOption('Envío de notificaciones')">🔔 Envío de notificaciones</button>
+
       <h3>💳 PAGOS</h3>
       <button onclick="profileOption('Métodos de pago')">💳 Métodos de pago</button>
       <button onclick="profileOption('Contactos')">👥 Contactos</button>
+
       <div id="profileAdminOption" class="hidden">
         <h3>⚙️ ADMINISTRACIÓN</h3>
         <button class="profile-admin-button" onclick="openAdminFromProfile()">🛠️ Panel de administración</button>
       </div>
+
       <button class="logout-button" onclick="logoutUser()">🚪 Cerrar sesión</button>
     </div>
   </div>
@@ -338,8 +352,11 @@ let currentUser=null;
 let authFlowBusy=false;
 let allowSessionDisplay=false;
 let pendingOtp=null;
+let currentTelegramProfile=null;
 
-function message(text){$("loginMessage").textContent=text;}
+function message(text){
+  $("loginMessage").textContent=text;
+}
 
 function showLogin(text=""){
   $("loginScreen").classList.remove("hidden");
@@ -374,13 +391,16 @@ function updateProfilePhotoUI(photo){
   const avatar=$("headerAvatar");
   const indicator=$("headerAddPhoto");
   const removeButton=$("removeProfilePhoto");
+
   if(photo){
     avatar.classList.add("has-photo");
     indicator.classList.add("hidden");
     removeButton.classList.remove("hidden");
+
     $("profilePhotoPreview").src=photo;
     $("profilePhotoPreview").classList.remove("hidden");
     $("profilePhotoEmoji").classList.add("hidden");
+
     const img=document.createElement("img");
     img.src=photo;
     img.alt="Foto de perfil";
@@ -389,6 +409,7 @@ function updateProfilePhotoUI(photo){
     avatar.classList.remove("has-photo");
     indicator.classList.remove("hidden");
     removeButton.classList.add("hidden");
+
     $("profilePhotoPreview").removeAttribute("src");
     $("profilePhotoPreview").classList.add("hidden");
     $("profilePhotoEmoji").classList.remove("hidden");
@@ -399,7 +420,7 @@ function updateProfilePhotoUI(photo){
 window.removeProfilePhoto=function(){
   try{
     localStorage.removeItem("rusdpay_profile_photo");
-    updateProfilePhotoUI(null);
+    updateProfilePhotoUI(currentTelegramProfile?.photo_url||null);
     $("profilePhotoInput").value="";
   }catch(error){
     console.error(error);
@@ -407,19 +428,73 @@ window.removeProfilePhoto=function(){
   }
 };
 
-async function showAuthenticatedUser(user){
+async function showAuthenticatedUser(user,telegramProfile=null){
   currentUser=user;
   isAdmin=false;
+
+  let tokenClaims={};
+  try{
+    const tokenInfo=await user.getIdTokenResult();
+    tokenClaims=tokenInfo.claims||{};
+  }catch(error){
+    console.warn("No se pudieron leer los datos adicionales de la cuenta:",error);
+  }
+
+  const isTelegram=tokenClaims.provider==="telegram";
+
+  if(isTelegram){
+    const claimsName=String(tokenClaims.telegram_name||"");
+    const claimsUsername=String(tokenClaims.telegram_username||"");
+
+    currentTelegramProfile={
+      id:String(telegramProfile?.id||tokenClaims.telegram_id||user.uid.replace(/^telegram_/,"")),
+      first_name:String(telegramProfile?.first_name||(claimsName.split(" ")[0]||"")),
+      last_name:String(telegramProfile?.last_name||(claimsName.split(" ").slice(1).join(" ")||"")),
+      username:String(telegramProfile?.username||claimsUsername),
+      photo_url:String(telegramProfile?.photo_url||"")
+    };
+  }else{
+    currentTelegramProfile=null;
+  }
+
+  const firstName=currentTelegramProfile?.first_name||"";
+  const lastName=currentTelegramProfile?.last_name||"";
+  const fullName=[firstName,lastName].filter(Boolean).join(" ");
+  const username=currentTelegramProfile?.username||"";
+
+  $("greetingName").textContent=fullName
+    ? "Hola, "+firstName
+    : "Hola, bienvenido";
+
+  if(isTelegram){
+    $("userEmail").textContent=username
+      ? "@"+username
+      : "Cuenta de Telegram";
+    $("profileUserName").textContent=fullName||"Usuario de Telegram";
+
+    const profileDetails=[];
+    if(username)profileDetails.push("@"+username);
+    if(currentTelegramProfile.id)profileDetails.push("ID Telegram: "+currentTelegramProfile.id);
+    $("profileUserMeta").textContent=profileDetails.join(" · ")||"Cuenta vinculada con Telegram";
+  }else{
+    $("userEmail").textContent=user.email||"";
+    $("profileUserName").textContent=user.email||"Mi cuenta";
+    $("profileUserMeta").textContent="Cuenta RUSDPAY · Toca la foto para cambiarla";
+  }
+
   $("loginScreen").classList.add("hidden");
   $("appScreen").classList.remove("hidden");
   $("bottomNav").classList.remove("hidden");
-  $("userEmail").textContent=user.email||"Usuario de Telegram";
-  $("profileUserName").textContent=user.email||"Usuario de Telegram";
-  updateProfilePhotoUI(localStorage.getItem("rusdpay_profile_photo"));
+
+  const savedPhoto=localStorage.getItem("rusdpay_profile_photo");
+  updateProfilePhotoUI(savedPhoto||currentTelegramProfile?.photo_url||null);
+
   showSection("home");
+
   try{
     const adminSnap=await getDoc(doc(db,"admins",user.uid));
     isAdmin=adminSnap.exists()&&adminSnap.data().role==="admin";
+
     if(isAdmin){
       $("profileAdminOption").classList.remove("hidden");
       await loadSettings();
@@ -438,9 +513,11 @@ async function workerPost(endpoint,data){
     headers:{"Content-Type":"application/json"},
     body:JSON.stringify(data)
   });
+
   const result=await response.json().catch(()=>({}));
+
   if(!response.ok){
-    throw new Error(result.error||"No se pudo completar la solicitud.");
+    throw new Error(result.error||result.message||"No se pudo completar la solicitud.");
   }
   return result;
 }
@@ -448,6 +525,7 @@ async function workerPost(endpoint,data){
 /* INICIAR SOLICITUD OTP */
 async function startEmailOtp(purpose){
   if(authFlowBusy)return;
+
   const email=$("email").value.trim().toLowerCase();
   const password=$("password").value;
 
@@ -456,6 +534,7 @@ async function startEmailOtp(purpose){
     $("email").focus();
     return;
   }
+
   if(password.length<6){
     message("La contraseña debe tener al menos 6 caracteres.");
     $("password").focus();
@@ -463,16 +542,20 @@ async function startEmailOtp(purpose){
   }
 
   authFlowBusy=true;
+
   const button=purpose==="login"
     ?$("loginForm").querySelector('button[type="submit"]')
     :$("registerBtn");
+
   button.disabled=true;
   message("Comprobando tus datos y enviando el código...");
 
   try{
     const endpoint=purpose==="login"?EMAIL_START_LOGIN:EMAIL_START_REGISTER;
     const result=await workerPost(endpoint,{email,password});
+
     pendingOtp={purpose,challengeId:result.challengeId,email};
+
     $("credentialsPanel").classList.add("hidden");
     $("otpPanel").classList.remove("hidden");
     $("otpDescription").textContent=
@@ -503,12 +586,14 @@ $("registerBtn").addEventListener("click",()=>{
 /* VERIFICAR OTP Y RECIBIR TOKEN FIREBASE */
 $("verifyOtpBtn").addEventListener("click",async()=>{
   if(authFlowBusy)return;
+
   if(!pendingOtp){
     message("No hay una solicitud pendiente. Vuelve a empezar.");
     return;
   }
 
   const code=$("otpCode").value.trim();
+
   if(!/^\d{5}$/.test(code)){
     message("Introduce el código completo de 5 dígitos.");
     $("otpCode").focus();
@@ -525,8 +610,6 @@ $("verifyOtpBtn").addEventListener("click",async()=>{
       code
     };
 
-    // El Worker necesita estos datos para crear la cuenta
-    // después de verificar el código de registro.
     if(pendingOtp.purpose==="register"){
       payload.email=pendingOtp.email;
       payload.password=$("password").value;
@@ -537,6 +620,7 @@ $("verifyOtpBtn").addEventListener("click",async()=>{
 
     pendingOtp=null;
     const loginResult=await signInWithCustomToken(auth,result.token);
+
     allowSessionDisplay=true;
     await showAuthenticatedUser(loginResult.user);
     message("");
@@ -564,20 +648,32 @@ $("cancelOtpBtn").addEventListener("click",()=>{
 /* TELEGRAM MINI APP */
 async function loginWithTelegramMiniApp(){
   const tg=window.Telegram?.WebApp;
+
   if(!tg||!tg.initData){
     message("Abre RUSDPAY desde Telegram para utilizar este acceso.");
     return false;
   }
+
   if(authFlowBusy)return true;
+
   authFlowBusy=true;
   tg.ready();
-  showLogin("Verificando tu cuenta de Telegram...");
+
   try{
-    const data=await workerPost(TELEGRAM_MINIAPP_ENDPOINT,{initData:tg.initData});
-    if(!data.token)throw new Error(data.error||"No se pudo verificar Telegram.");
+    showLogin("Verificando tu cuenta de Telegram...");
+
+    const data=await workerPost(TELEGRAM_MINIAPP_ENDPOINT,{
+      initData:tg.initData
+    });
+
+    if(!data.token){
+      throw new Error(data.error||"No se pudo verificar Telegram.");
+    }
+
     const result=await signInWithCustomToken(auth,data.token);
+
     allowSessionDisplay=true;
-    await showAuthenticatedUser(result.user);
+    await showAuthenticatedUser(result.user,data.profile||null);
     return true;
   }catch(error){
     console.error("Error Telegram Mini App:",error);
@@ -591,10 +687,12 @@ async function loginWithTelegramMiniApp(){
 
 $("telegramAccessBtn").addEventListener("click",async()=>{
   const tg=window.Telegram?.WebApp;
+
   if(tg&&tg.initData){
     await loginWithTelegramMiniApp();
     return;
   }
+
   message("Conectando con Telegram...");
   window.location.assign(WORKER_URL+"/login");
 });
@@ -603,11 +701,14 @@ $("telegramAccessBtn").addEventListener("click",async()=>{
 async function processTelegramLogin(){
   const params=new URLSearchParams(window.location.hash.slice(1));
   const token=params.get("telegram_custom_token");
+
   if(!token)return false;
 
   history.replaceState(null,"",window.location.pathname+window.location.search);
+
   authFlowBusy=true;
   showLogin("Verificando tu cuenta de Telegram...");
+
   try{
     const result=await signInWithCustomToken(auth,token);
     allowSessionDisplay=true;
@@ -626,11 +727,14 @@ async function processTelegramLogin(){
 /* CERRAR SESIÓN */
 window.logoutUser=async function(){
   if(!currentUser)return;
+
   allowSessionDisplay=false;
   closeProfile();
+
   try{
     await signOut(auth);
     currentUser=null;
+    currentTelegramProfile=null;
     isAdmin=false;
     showAccessOptions();
     showLogin("Sesión cerrada correctamente.");
@@ -643,13 +747,17 @@ window.logoutUser=async function(){
 /* NAVEGACIÓN */
 window.showSection=function(id){
   if(id==="admin"&&!isAdmin)return;
+
   const section=$(id);
   if(!section)return;
+
   document.querySelectorAll(".section").forEach(item=>item.classList.remove("active"));
   section.classList.add("active");
+
   document.querySelectorAll(".bottom-nav button[data-section]").forEach(button=>{
     button.classList.toggle("active",button.dataset.section===id);
   });
+
   closeProfile();
   window.scrollTo({top:0,behavior:"smooth"});
 };
@@ -659,9 +767,11 @@ window.openProfile=function(){
   if(!currentUser)return;
   $("profileOverlay").classList.add("active");
 };
+
 window.closeProfile=function(){
   $("profileOverlay").classList.remove("active");
 };
+
 window.handleProfileBackdrop=function(event){
   if(event.target===$("profileOverlay"))closeProfile();
 };
@@ -674,7 +784,9 @@ window.profileOption=function(option){
     "Verificación de identidad","Eliminar cuenta","Envío de notificaciones",
     "Métodos de pago","Contactos"
   ];
+
   if(!pendingOptions.includes(option))return;
+
   alert(option+"\n\nEsta sección está preparada visualmente, pero todavía no está conectada a su función.");
 };
 
@@ -688,9 +800,11 @@ window.openAdminFromProfile=function(){
 window.demo=function(){
   alert("Función de demostración. Todavía no procesa dinero real.");
 };
+
 window.showWithdraw=function(){
   alert("Extraer: función pendiente de conexión.");
 };
+
 window.showDeposit=function(){
   alert("Depositar: función pendiente de conexión.");
 };
@@ -699,10 +813,12 @@ window.calculate=function(){
   const amount=Number($("amount").value);
   const from=$("fromCurrency").value;
   const to=$("toCurrency").value;
+
   if(!amount||amount<=0){
     $("calculationResult").textContent="Introduce una cantidad válida.";
     return;
   }
+
   $("calculationResult").textContent=
     "Solicitud de cálculo: "+amount+" "+from+" → "+to+
     ". Consulta las tasas configuradas por administración.";
@@ -713,7 +829,9 @@ async function loadSettings(){
   try{
     const snap=await getDoc(doc(db,"settings","exchange"));
     if(!snap.exists())return;
+
     const data=snap.data();
+
     $("rateUSD").value=data.rateUSD??"";
     $("rateRUB").value=data.rateRUB??"";
     $("rateUSDT").value=data.rateUSDT??"";
@@ -733,15 +851,20 @@ async function saveSettings(fields){
     $("adminMessage").textContent="Acceso de administrador requerido.";
     return;
   }
+
   const data={};
+
   for(const [key,id] of Object.entries(fields)){
     const value=$(id).value;
+
     if(value===""||!Number.isFinite(Number(value))){
       $("adminMessage").textContent="Revisa los valores introducidos.";
       return;
     }
+
     data[key]=Number(value);
   }
+
   try{
     await setDoc(doc(db,"settings","exchange"),data,{merge:true});
     $("adminMessage").textContent="Configuración guardada correctamente.";
@@ -752,24 +875,38 @@ async function saveSettings(fields){
 }
 
 $("saveRates").addEventListener("click",()=>saveSettings({
-  rateUSD:"rateUSD",rateRUB:"rateRUB",rateUSDT:"rateUSDT",
-  rateCUP:"rateCUP",rateBRL:"rateBRL"
+  rateUSD:"rateUSD",
+  rateRUB:"rateRUB",
+  rateUSDT:"rateUSDT",
+  rateCUP:"rateCUP",
+  rateBRL:"rateBRL"
 }));
-$("saveCommission").addEventListener("click",()=>saveSettings({commission:"commission"}));
-$("saveLimits").addEventListener("click",()=>saveSettings({p2pMin:"p2pMin",p2pMax:"p2pMax"}));
+
+$("saveCommission").addEventListener("click",()=>saveSettings({
+  commission:"commission"
+}));
+
+$("saveLimits").addEventListener("click",()=>saveSettings({
+  p2pMin:"p2pMin",
+  p2pMax:"p2pMax"
+}));
 
 /* FOTO DE PERFIL */
 $("profilePhotoInput").addEventListener("change",event=>{
   const file=event.target.files[0];
   if(!file)return;
+
   if(!file.type.startsWith("image/")){
     alert("Selecciona una imagen válida.");
     event.target.value="";
     return;
   }
+
   const reader=new FileReader();
+
   reader.onload=function(){
     const imageData=reader.result;
+
     try{
       localStorage.setItem("rusdpay_profile_photo",imageData);
       updateProfilePhotoUI(imageData);
@@ -778,14 +915,27 @@ $("profilePhotoInput").addEventListener("change",event=>{
       alert("La imagen es demasiado grande. Prueba con una fotografía más pequeña.");
     }
   };
-  reader.onerror=function(){alert("No se pudo leer la imagen.");};
+
+  reader.onerror=function(){
+    alert("No se pudo leer la imagen.");
+  };
+
   reader.readAsDataURL(file);
 });
 
+/* INICIALIZACIÓN */
 updateProfilePhotoUI(localStorage.getItem("rusdpay_profile_photo"));
 
-/* PROCESAR RETORNO TELEGRAM */
-await processTelegramLogin();
+/* PRIMERO PROCESAR EL RETORNO OAUTH; DESPUÉS MINI APP AUTOMÁTICA */
+const oauthProcessed=await processTelegramLogin();
+
+if(!oauthProcessed){
+  const telegramWebApp=window.Telegram?.WebApp;
+
+  if(telegramWebApp&&telegramWebApp.initData){
+    await loginWithTelegramMiniApp();
+  }
+}
 
 /* ESTADO FIREBASE */
 onAuthStateChanged(auth,async user=>{
@@ -793,6 +943,7 @@ onAuthStateChanged(auth,async user=>{
 
   if(!user){
     currentUser=null;
+    currentTelegramProfile=null;
     isAdmin=false;
     showLogin();
     return;
@@ -806,8 +957,6 @@ onAuthStateChanged(auth,async user=>{
   }
 
   try{
-    // La sesión de correo debe llevar la marca OTP emitida
-    // por el Worker. Telegram conserva su proveedor propio.
     const tokenInfo=await user.getIdTokenResult();
     const provider=tokenInfo.claims.provider;
 
